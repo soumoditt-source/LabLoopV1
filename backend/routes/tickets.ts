@@ -7,11 +7,17 @@
  */
 
 import { Router, type Request, type Response } from "express";
+import { z } from "zod";
 import {
   TicketCreateRequestSchema,
+  TicketSchema,
   TicketUpdateSchema,
 } from "../schemas/diagnosticSchema.ts";
 import { store } from "../store.ts";
+
+const TicketPatchWithSnapshotSchema = TicketUpdateSchema.extend({
+  ticketSnapshot: TicketSchema.optional(),
+});
 
 export const ticketsRouter = Router();
 
@@ -106,7 +112,7 @@ ticketsRouter.post("/", (req, res) => {
 });
 
 function handleTicketPatch(req: Request, res: Response): void {
-  const parsed = TicketUpdateSchema.safeParse(req.body);
+  const parsed = TicketPatchWithSnapshotSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({
       error: "Invalid ticket update payload",
@@ -115,7 +121,8 @@ function handleTicketPatch(req: Request, res: Response): void {
     return;
   }
 
-  const updated = store.updateTicket(req.params.id, parsed.data);
+  const { ticketSnapshot, ...patch } = parsed.data;
+  const updated = store.updateTicket(req.params.id, patch, ticketSnapshot);
   if (!updated) {
     res.status(404).json({ error: `Ticket ${req.params.id} not found` });
     return;

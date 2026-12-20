@@ -27,6 +27,7 @@ interface AdminViewProps {
   session: LabSession;
   attendance: AttendanceEntry[];
   mlMetrics: MlMetrics | null;
+  onSessionUpdated?: (session: LabSession) => void;
   compact?: boolean;
 }
 
@@ -34,6 +35,7 @@ export function AdminView({
   session,
   attendance,
   mlMetrics,
+  onSessionUpdated,
   compact = false,
 }: AdminViewProps) {
   const [labName, setLabName] = useState<LabDepartment>(session.labName);
@@ -41,6 +43,18 @@ export function AdminView({
   const [timeSlot, setTimeSlot] = useState(session.timeSlot);
   const [inChargeName, setInChargeName] = useState(session.inChargeName);
   const [experimentTitle, setExperimentTitle] = useState(session.experimentTitle);
+  const lastSyncedRef = useRef<string>(session.updatedAt);
+
+  useEffect(() => {
+    if (session.updatedAt && session.updatedAt !== lastSyncedRef.current) {
+      lastSyncedRef.current = session.updatedAt;
+      setLabName(session.labName);
+      setDate(session.date);
+      setTimeSlot(session.timeSlot);
+      setInChargeName(session.inChargeName);
+      setExperimentTitle(session.experimentTitle);
+    }
+  }, [session]);
   const [savingSession, setSavingSession] = useState(false);
   const [sessionSaved, setSessionSaved] = useState<string | null>(null);
 
@@ -119,7 +133,7 @@ export function AdminView({
     setSavingSession(true);
     setSessionSaved(null);
     try {
-      await updateLabSession({
+      const res = await updateLabSession({
         labName,
         date,
         timeSlot,
@@ -127,6 +141,10 @@ export function AdminView({
         experimentTitle,
         isOpen,
       });
+      if (res.session) {
+        lastSyncedRef.current = res.session.updatedAt;
+        onSessionUpdated?.(res.session);
+      }
       setSessionSaved(
         isOpen
           ? `Session opened live for ${labName} (${date}, ${timeSlot}).`

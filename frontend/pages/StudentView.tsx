@@ -29,6 +29,7 @@ interface StudentViewProps {
   activeStudentId: string;
   onSelectActiveStudentId: (id: string) => void;
   onUpsertAttendance: (entry: AttendanceEntry, selectAsActive?: boolean) => void;
+  onTicketUpserted?: (ticket: Ticket) => void;
   selectedAssetId: string;
   onSelectAssetId: (assetId: string) => void;
   mode: ProviderMode;
@@ -44,6 +45,7 @@ export function StudentView({
   activeStudentId,
   onSelectActiveStudentId,
   onUpsertAttendance,
+  onTicketUpserted,
   selectedAssetId,
   onSelectAssetId,
   mode,
@@ -183,6 +185,7 @@ export function StudentView({
           assets={assets}
           tickets={tickets}
           activeStudent={activeStudent}
+          onTicketUpserted={onTicketUpserted}
           selectedAssetId={selectedAssetId}
           onSelectAssetId={onSelectAssetId}
           mode={mode}

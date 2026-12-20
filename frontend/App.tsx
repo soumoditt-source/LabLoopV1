@@ -56,6 +56,83 @@ function readRouteFromPath(): ActiveRoute {
 
 const ATTENDANCE_STORAGE_KEY = "labloop_attendance_v2";
 const ACTIVE_STUDENT_STORAGE_KEY = "labloop_active_student_id";
+const TICKETS_STORAGE_KEY = "labloop_tickets_v2";
+const SESSION_STORAGE_KEY = "labloop_session_v2";
+
+const TICKET_STATUS_RANK: Record<Ticket["status"], number> = {
+  OPEN: 1,
+  ASSIGNED: 2,
+  ESCALATED_HAZARD: 3,
+  IN_PROGRESS: 4,
+  RESOLVED: 5,
+};
+
+const TICKET_PRIORITY_RANK: Record<Ticket["priority"], number> = {
+  URGENT: 0,
+  HIGH: 1,
+  NORMAL: 2,
+  LOW: 3,
+};
+
+/**
+ * Merges ticket lists from server/SSE/other tabs and localStorage keyed by `id`.
+ * Never drops locally raised tickets during Vercel serverless cold starts and
+ * always prefers the most progressed/newest update for each ticket.
+ */
+function mergeTicketLists(current: Ticket[], incoming: Ticket[]): Ticket[] {
+  const map = new Map<string, Ticket>();
+  for (const t of current) {
+    if (t?.id) map.set(t.id, t);
+  }
+  for (const inc of incoming) {
+    if (!inc?.id) continue;
+    const prev = map.get(inc.id);
+    if (!prev) {
+      map.set(inc.id, inc);
+      continue;
+    }
+    const prevTime = prev.updatedAt || "";
+    const incTime = inc.updatedAt || "";
+    const prevRank = TICKET_STATUS_RANK[prev.status] ?? 0;
+    const incRank = TICKET_STATUS_RANK[inc.status] ?? 0;
+
+    const pickIncoming =
+      incTime > prevTime ||
+      (incTime === prevTime &&
+        (incRank > prevRank ||
+          (inc.mergedReportsCount ?? 0) > (prev.mergedReportsCount ?? 0) ||
+          (inc.repairNotes?.length ?? 0) > (prev.repairNotes?.length ?? 0)));
+
+    const winner = pickIncoming ? inc : prev;
+    const other = pickIncoming ? prev : inc;
+    map.set(inc.id, {
+      ...winner,
+      mergedReportsCount: Math.max(winner.mergedReportsCount ?? 1, other.mergedReportsCount ?? 1),
+      repairNotes:
+        (winner.repairNotes?.length ?? 0) >= (other.repairNotes?.length ?? 0)
+          ? winner.repairNotes
+          : other.repairNotes,
+    });
+  }
+
+  return Array.from(map.values()).sort((a, b) => {
+    const aRes = a.status === "RESOLVED" ? 1 : 0;
+    const bRes = b.status === "RESOLVED" ? 1 : 0;
+    if (aRes !== bRes) return aRes - bRes;
+    const pDiff = (TICKET_PRIORITY_RANK[a.priority] ?? 9) - (TICKET_PRIORITY_RANK[b.priority] ?? 9);
+    if (pDiff !== 0) return pDiff;
+    return (b.updatedAt || "").localeCompare(a.updatedAt || "");
+  });
+}
+
+function mergeSessions(current: LabSession, incoming?: LabSession | null): LabSession {
+  if (!incoming) return current;
+  const currentHasData = current.isOpen || Boolean(current.inChargeName?.trim()) || Boolean(current.experimentTitle?.trim());
+  const incomingHasData = incoming.isOpen || Boolean(incoming.inChargeName?.trim()) || Boolean(incoming.experimentTitle?.trim());
+  if (currentHasData && !incomingHasData) return current;
+  if (!currentHasData && incomingHasData) return incoming;
+  return (incoming.updatedAt || "").localeCompare(current.updatedAt || "") >= 0 ? incoming : current;
+}
 
 /**
  * Merges attendance entries from server/SSE and browser localStorage keyed by
@@ -98,23 +175,49 @@ function mergeAttendanceLists(
   );
 }
 
-function readStoredAttendance(): AttendanceEntry[] {
+function readStoredJson<T>(key: string, fallback: T): T {
   try {
-    const raw = window.localStorage.getItem(ATTENDANCE_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as unknown;
-    return Array.isArray(parsed) ? (parsed as AttendanceEntry[]) : [];
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
   } catch {
-    return [];
+    return fallback;
   }
 }
 
-function writeStoredAttendance(entries: AttendanceEntry[]): void {
+function writeStoredJson<T>(key: string, value: T): void {
   try {
-    window.localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(entries));
+    window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // Ignore storage quota issues
   }
+}
+
+function readStoredAttendance(): AttendanceEntry[] {
+  const parsed = readStoredJson<unknown>(ATTENDANCE_STORAGE_KEY, []);
+  return Array.isArray(parsed) ? (parsed as AttendanceEntry[]) : [];
+}
+
+function writeStoredAttendance(entries: AttendanceEntry[]): void {
+  writeStoredJson(ATTENDANCE_STORAGE_KEY, entries);
+}
+
+function readStoredTickets(): Ticket[] {
+  const parsed = readStoredJson<unknown>(TICKETS_STORAGE_KEY, []);
+  return Array.isArray(parsed) ? (parsed as Ticket[]) : [];
+}
+
+function writeStoredTickets(entries: Ticket[]): void {
+  writeStoredJson(TICKETS_STORAGE_KEY, entries);
+}
+
+function readStoredSession(): LabSession {
+  const parsed = readStoredJson<LabSession | null>(SESSION_STORAGE_KEY, null);
+  return parsed && typeof parsed.labName === "string" ? parsed : FALLBACK_SESSION;
+}
+
+function writeStoredSession(session: LabSession): void {
+  writeStoredJson(SESSION_STORAGE_KEY, session);
 }
 
 function readStoredActiveStudentId(): string {
@@ -143,8 +246,8 @@ export default function App() {
 
   const [assets, setAssets] = useState<Asset[]>([]);
   const [technicians, setTechnicians] = useState<Technician[]>([]);
-  const [tickets, setTickets] = useState<Ticket[]>([]);
-  const [session, setSession] = useState<LabSession>(FALLBACK_SESSION);
+  const [tickets, setTickets] = useState<Ticket[]>(() => readStoredTickets());
+  const [session, setSession] = useState<LabSession>(() => readStoredSession());
   const [attendance, setAttendance] = useState<AttendanceEntry[]>(() => readStoredAttendance());
   const [activeStudentId, setActiveStudentIdState] = useState<string>(() =>
     readStoredActiveStudentId()
@@ -168,6 +271,19 @@ export default function App() {
     }
   };
 
+  const handleUpsertTicket = (ticket: Ticket) => {
+    setTickets((prev) => {
+      const next = mergeTicketLists(prev, [ticket]);
+      writeStoredTickets(next);
+      return next;
+    });
+  };
+
+  const handleSessionUpdated = (nextSession: LabSession) => {
+    setSession(nextSession);
+    writeStoredSession(nextSession);
+  };
+
   // Ensure activeStudentId always points to an existing student when list changes
   useEffect(() => {
     writeStoredAttendance(attendance);
@@ -176,6 +292,14 @@ export default function App() {
       setActiveStudentId(attendance[0].id);
     }
   }, [attendance, activeStudentId]);
+
+  useEffect(() => {
+    writeStoredTickets(tickets);
+  }, [tickets]);
+
+  useEffect(() => {
+    writeStoredSession(session);
+  }, [session]);
 
   const [providerMode, setProviderMode] = useState<ProviderMode>("live");
   const [lastProviderLabel, setLastProviderLabel] = useState("ready");
@@ -238,31 +362,84 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  const syncFromServer = async () => {
+    const [initial, health] = await Promise.all([
+      fetchInitialState(),
+      fetchHealth(),
+    ]);
+    setAssets(initial.assets);
+    setTechnicians(initial.technicians);
+    setTickets((prev) => {
+      const merged = mergeTicketLists(prev, initial.tickets ?? []);
+      writeStoredTickets(merged);
+      return merged;
+    });
+    if (initial.session) {
+      setSession((prev) => {
+        const merged = mergeSessions(prev, initial.session);
+        writeStoredSession(merged);
+        return merged;
+      });
+    }
+    setAttendance((prev) => {
+      const merged = mergeAttendanceLists(prev, initial.attendance ?? []);
+      writeStoredAttendance(merged);
+      return merged;
+    });
+    setMlMetrics(initial.mlMetrics ?? health.ml);
+    setGeminiConfigured(health.providers.geminiConfigured);
+    if (initial.assets.length > 0) {
+      setSelectedAssetId((prev) =>
+        initial.assets.some((a) => a.id === prev) ? prev : initial.assets[0].id
+      );
+    }
+    return health;
+  };
+
   useEffect(() => {
     let active = true;
+    let source: EventSource | null = null;
 
     async function bootstrap() {
       try {
-        const [initial, health] = await Promise.all([
-          fetchInitialState(),
-          fetchHealth(),
-        ]);
+        const health = await syncFromServer();
         if (!active) return;
-        setAssets(initial.assets);
-        setTechnicians(initial.technicians);
-        setTickets(initial.tickets);
-        if (initial.session) setSession(initial.session);
-        setAttendance((prev) => {
-          const merged = mergeAttendanceLists(prev, initial.attendance ?? []);
-          writeStoredAttendance(merged);
-          return merged;
-        });
-        setMlMetrics(initial.mlMetrics ?? health.ml);
-        setGeminiConfigured(health.providers.geminiConfigured);
-        if (initial.assets.length > 0) {
-          setSelectedAssetId((prev) =>
-            initial.assets.some((a) => a.id === prev) ? prev : initial.assets[0].id
-          );
+
+        // Avoid Vercel's 30s serverless SSE kill/reconnect loop which resets cold-start state.
+        // On Vercel, instant cross-tab sync is handled by localStorage `storage` events below.
+        if (health.runtime !== "vercel-serverless") {
+          source = new EventSource("/api/stream");
+          source.onmessage = (event) => {
+            try {
+              const payload = JSON.parse(event.data) as StreamPayload;
+              if (Array.isArray(payload.tickets) && payload.tickets.length > 0) {
+                setTickets((prev) => {
+                  const merged = mergeTicketLists(prev, payload.tickets ?? []);
+                  writeStoredTickets(merged);
+                  return merged;
+                });
+              }
+              if (Array.isArray(payload.technicians)) setTechnicians(payload.technicians);
+              if (Array.isArray(payload.assets)) setAssets(payload.assets);
+              if (payload.session) {
+                setSession((prev) => {
+                  const merged = mergeSessions(prev, payload.session);
+                  writeStoredSession(merged);
+                  return merged;
+                });
+              }
+              if (Array.isArray(payload.attendance) && payload.attendance.length > 0) {
+                setAttendance((prev) => {
+                  const merged = mergeAttendanceLists(prev, payload.attendance ?? []);
+                  writeStoredAttendance(merged);
+                  return merged;
+                });
+              }
+              if (payload.mlMetrics) setMlMetrics(payload.mlMetrics);
+            } catch {
+              // Ignore ping frames
+            }
+          };
         }
       } catch (err) {
         if (active) {
@@ -275,30 +452,24 @@ export default function App() {
 
     void bootstrap();
 
-    const source = new EventSource("/api/stream");
-    source.onmessage = (event) => {
-      try {
-        const payload = JSON.parse(event.data) as StreamPayload;
-        if (Array.isArray(payload.tickets)) setTickets(payload.tickets);
-        if (Array.isArray(payload.technicians)) setTechnicians(payload.technicians);
-        if (Array.isArray(payload.assets)) setAssets(payload.assets);
-        if (payload.session) setSession(payload.session);
-        if (Array.isArray(payload.attendance) && payload.attendance.length > 0) {
-          setAttendance((prev) => {
-            const merged = mergeAttendanceLists(prev, payload.attendance ?? []);
-            writeStoredAttendance(merged);
-            return merged;
-          });
-        }
-        if (payload.mlMetrics) setMlMetrics(payload.mlMetrics);
-      } catch {
-        // Ignore ping frames
+    // Instant zero-latency sync across Student / Lab In-Charge / Technician browser windows
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === TICKETS_STORAGE_KEY) {
+        setTickets(readStoredTickets());
+      } else if (event.key === ATTENDANCE_STORAGE_KEY) {
+        setAttendance(readStoredAttendance());
+      } else if (event.key === SESSION_STORAGE_KEY) {
+        setSession(readStoredSession());
+      } else if (event.key === ACTIVE_STUDENT_STORAGE_KEY) {
+        setActiveStudentIdState(readStoredActiveStudentId());
       }
     };
+    window.addEventListener("storage", handleStorage);
 
     return () => {
       active = false;
-      source.close();
+      source?.close();
+      window.removeEventListener("storage", handleStorage);
     };
   }, []);
 
@@ -306,9 +477,18 @@ export default function App() {
     setResetting(true);
     try {
       await resetDemoData();
+      const fresh = await fetchInitialState();
       setAttendance([]);
       writeStoredAttendance([]);
       setActiveStudentId("");
+      setTickets(fresh.tickets ?? []);
+      writeStoredTickets(fresh.tickets ?? []);
+      if (fresh.session) {
+        setSession(fresh.session);
+        writeStoredSession(fresh.session);
+      }
+      setTechnicians(fresh.technicians ?? []);
+      setAssets(fresh.assets ?? []);
     } catch {
       setLoadError("Unable to reset demo data");
     } finally {
@@ -494,6 +674,7 @@ export default function App() {
                 activeStudentId={activeStudentId}
                 onSelectActiveStudentId={setActiveStudentId}
                 onUpsertAttendance={handleUpsertAttendance}
+                onTicketUpserted={handleUpsertTicket}
                 selectedAssetId={selectedAssetId}
                 onSelectAssetId={setSelectedAssetId}
                 mode={providerMode}
@@ -515,6 +696,7 @@ export default function App() {
                 session={session}
                 attendance={attendance}
                 mlMetrics={mlMetrics}
+                onSessionUpdated={handleSessionUpdated}
                 compact={threePanelMode}
               />
             </div>
@@ -531,6 +713,11 @@ export default function App() {
               <TechnicianView
                 tickets={tickets}
                 technicians={technicians}
+                onTicketUpdated={handleUpsertTicket}
+                onRefreshQueue={() => {
+                  void syncFromServer();
+                }}
+                onNavigateRole={(role) => navigate(role)}
                 compact={threePanelMode}
               />
             </div>

@@ -39,6 +39,7 @@ export interface StreamPayload {
 
 export async function fetchHealth(): Promise<{
   ok: boolean;
+  runtime?: string;
   storageMode: string;
   ml: MlMetrics;
   providers: {
@@ -319,7 +320,12 @@ export async function createOrMergeTicket(payload: {
 
 export async function updateTicket(
   ticketId: string,
-  patch: { status?: TicketStatus; repairNote?: string; updatedBy?: string }
+  patch: {
+    status?: TicketStatus;
+    repairNote?: string;
+    updatedBy?: string;
+    ticketSnapshot?: Ticket;
+  }
 ): Promise<{ ticket: Ticket }> {
   const res = await fetch(`/api/tickets/${encodeURIComponent(ticketId)}`, {
     method: "PATCH",

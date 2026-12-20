@@ -409,8 +409,36 @@ class LabLoopStore extends EventEmitter {
     };
   }
 
-  public updateTicket(id: string, patch: TicketUpdate): Ticket | undefined {
-    const ticket = this.tickets.find((t) => t.id === id);
+  public updateTicket(
+    id: string,
+    patch: TicketUpdate,
+    fallbackTicket?: Ticket
+  ): Ticket | undefined {
+    let ticket = this.tickets.find((t) => t.id === id);
+
+    // Restore ticket on Vercel serverless cold starts so technician updates never 404
+    if (!ticket && fallbackTicket && fallbackTicket.id === id) {
+      ticket = {
+        ...fallbackTicket,
+        repairNotes: Array.isArray(fallbackTicket.repairNotes)
+          ? [...fallbackTicket.repairNotes]
+          : [],
+        stepsTried: Array.isArray(fallbackTicket.stepsTried)
+          ? [...fallbackTicket.stepsTried]
+          : [],
+        clarifications: Array.isArray(fallbackTicket.clarifications)
+          ? [...fallbackTicket.clarifications]
+          : [],
+        citations: Array.isArray(fallbackTicket.citations)
+          ? [...fallbackTicket.citations]
+          : [],
+        mergedNotes: Array.isArray(fallbackTicket.mergedNotes)
+          ? [...fallbackTicket.mergedNotes]
+          : [],
+      };
+      this.tickets.unshift(ticket);
+    }
+
     if (!ticket) return undefined;
 
     const now = new Date().toISOString();

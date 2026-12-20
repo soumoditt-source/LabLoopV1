@@ -46,6 +46,7 @@ interface FaultChatIntakeProps {
   assets: Asset[];
   tickets: Ticket[];
   activeStudent?: AttendanceEntry | null;
+  onTicketUpserted?: (ticket: Ticket) => void;
   selectedAssetId: string;
   onSelectAssetId: (assetId: string) => void;
   mode: ProviderMode;
@@ -67,6 +68,7 @@ export function FaultChatIntake({
   assets,
   tickets,
   activeStudent = null,
+  onTicketUpserted,
   selectedAssetId,
   onSelectAssetId,
   mode,
@@ -222,7 +224,10 @@ export function FaultChatIntake({
 
       if (resp.status === "HAZARD_LOCKED") {
         setSafetyLock({ safety: resp.safety, ticket: resp.escalatedTicket });
-        if (resp.escalatedTicket) setActiveTicketId(resp.escalatedTicket.id);
+        if (resp.escalatedTicket) {
+          setActiveTicketId(resp.escalatedTicket.id);
+          onTicketUpserted?.(resp.escalatedTicket);
+        }
         return;
       }
 
@@ -257,7 +262,10 @@ export function FaultChatIntake({
 
       if (resp.status === "HAZARD_LOCKED") {
         setSafetyLock({ safety: resp.safety, ticket: resp.escalatedTicket });
-        if (resp.escalatedTicket) setActiveTicketId(resp.escalatedTicket.id);
+        if (resp.escalatedTicket) {
+          setActiveTicketId(resp.escalatedTicket.id);
+          onTicketUpserted?.(resp.escalatedTicket);
+        }
         return;
       }
 
@@ -340,6 +348,7 @@ export function FaultChatIntake({
         generatedBy: tree?.generatedBy ?? "deterministic-engine",
       });
       setActiveTicketId(result.ticket.id);
+      onTicketUpserted?.(result.ticket);
       setTicketBanner(
         result.merged ? `Duplicate merged: ${result.message}` : result.message
       );
