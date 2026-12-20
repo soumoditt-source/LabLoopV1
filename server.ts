@@ -24,10 +24,13 @@ const PORT = Number(process.env.PORT ?? 3000);
 
 app.use(express.json({ limit: "12mb" }));
 
+// Lightweight health check used by uptime monitors, Vercel smoke tests & CI
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
     app: "LABLOOP",
+    version: "2.0.0",
+    runtime: process.env.VERCEL ? "vercel-serverless" : "node-express",
     storageMode: store.storageMode,
     ml: getMlMetrics(),
     vector: getVectorStatus(),
@@ -77,6 +80,8 @@ app.get("/api/health/readiness", (_req, res) => {
   res.json({
     ok: true,
     app: "LABLOOP",
+    version: "2.0.0",
+    runtime: process.env.VERCEL ? "vercel-serverless" : "node-express",
     storageMode: store.storageMode,
     activeAiProvider,
     imageProviders: {
@@ -130,12 +135,14 @@ app.get("/api/stream", (req, res) => {
   });
 });
 
+// Mount feature routers under /api (matches vercel.json rewrite rule)
 app.use("/api", assetsRouter);
 app.use("/api", adminRouter);
 app.use("/api/helper", helperRouter);
 app.use("/api/triage", triageRouter);
 app.use("/api/tickets", ticketsRouter);
 
+// One-click stage reset restoring clean seeded demo state (never deletes bundled SOPs)
 app.post("/api/demo/reset", (_req, res) => {
   store.reset();
   res.json({
@@ -152,6 +159,7 @@ const isVercel = Boolean(process.env.VERCEL);
 const isProd = process.env.NODE_ENV === "production";
 const distDir = path.resolve(process.cwd(), "dist");
 
+// Start HTTP listener only outside Vercel serverless (Vercel invokes exported `app` directly)
 async function startLocalServer(): Promise<void> {
   if (!isProd) {
     const { createServer: createViteServer } = await import("vite");
@@ -168,7 +176,7 @@ async function startLocalServer(): Promise<void> {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`LABLOOP server running on http://localhost:${PORT}`);
+    console.log(`LABLOOP v2.0.0 server running on http://localhost:${PORT}`);
   });
 }
 

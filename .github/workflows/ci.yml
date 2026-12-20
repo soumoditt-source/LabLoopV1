@@ -1,0 +1,56 @@
+name: LABLOOP CI/CD Verification
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  verify:
+    name: Type-check, ML Tests, Corpus Audit & Production Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript type-check
+        run: npm run lint
+
+      - name: Run 7/7 deterministic & ML smoke tests
+        run: npm run test:flow
+
+      - name: Verify bundled PDF corpus integrity (zero duplicates)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const crypto = require("crypto");
+            const uploaded = JSON.parse(fs.readFileSync("server/data/uploaded_sops.json", "utf8"));
+            const vec = JSON.parse(fs.readFileSync("server/data/vector_store.json", "utf8"));
+            const seen = new Set();
+            let dups = 0;
+            for (const c of uploaded) {
+              const h = crypto.createHash("sha256").update((c.content || "").replace(/\s+/g, " ").trim().toLowerCase()).digest("hex");
+              if (seen.has(h)) dups++;
+              seen.add(h);
+            }
+            console.log(`Corpus OK: uploaded=${uploaded.length}, duplicates=${dups}, vectors=${vec.records.length}`);
+            if (dups > 0 || uploaded.length === 0 || vec.records.length < uploaded.length) process.exit(1);
+          '
+
+      - name: Verify Vercel serverless entry exports Express app
+        run: |
+          npx tsx -e 'import app from "./api/index.ts"; if (typeof app !== "function") process.exit(1); console.log("VERCEL_EXPORT_OK=true"); process.exit(0);'
+
+      - name: Build production Vite bundle
+        run: npm run build

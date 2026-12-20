@@ -1,3 +1,11 @@
+/**
+ * @file vite.config.ts
+ * @description Vite 8 build configuration for LABLOOP v2.0.0.
+ * Enables React, Tailwind CSS v4, `@` root alias, dependency deduping,
+ * and copies static demo images from `src/assets` into `dist/src/assets`.
+ * Author: Team Fullstack Shinobi
+ */
+
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
@@ -10,8 +18,7 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // "/src/assets/images/..." continue to resolve in production builds.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
