@@ -102,9 +102,35 @@ app.get("/api/health/readiness", (_req, res) => {
 // Server-Sent Events stream for live 3-panel sync (Student <-> Lab In-Charge <-> Technician)
 app.get("/api/stream", (req, res) => {
   res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
   res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no");
   res.flushHeaders?.();
+
+  let closed = false;
+  let keepAlive: ReturnType<typeof setInterval> | null = null;
+
+  const cleanup = () => {
+    if (closed) return;
+    closed = true;
+    if (keepAlive) {
+      clearInterval(keepAlive);
+      keepAlive = null;
+    }
+    store.off("change", onChange);
+  };
+
+  const safeWrite = (chunk: string) => {
+    if (closed || res.writableEnded || res.destroyed) {
+      cleanup();
+      return;
+    }
+    try {
+      res.write(chunk);
+    } catch {
+      cleanup();
+    }
+  };
 
   const sendState = (eventType: string) => {
     const payload = JSON.stringify({
@@ -117,22 +143,21 @@ app.get("/api/stream", (req, res) => {
       mlMetrics: getMlMetrics(),
       timestamp: new Date().toISOString(),
     });
-    res.write(`data: ${payload}\n\n`);
+    safeWrite(`data: ${payload}\n\n`);
   };
-
-  sendState("connected");
 
   const onChange = (evt: { type?: string }) => sendState(evt.type ?? "update");
   store.on("change", onChange);
 
-  const keepAlive = setInterval(() => {
-    res.write(": ping\n\n");
+  sendState("connected");
+
+  keepAlive = setInterval(() => {
+    safeWrite(": ping\n\n");
   }, 20000);
 
-  req.on("close", () => {
-    clearInterval(keepAlive);
-    store.off("change", onChange);
-  });
+  req.on("close", cleanup);
+  req.on("aborted", cleanup);
+  res.on("error", cleanup);
 });
 
 // Mount feature routers under /api (matches vercel.json rewrite rule)

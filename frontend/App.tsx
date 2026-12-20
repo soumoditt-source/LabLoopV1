@@ -42,7 +42,7 @@ const FALLBACK_SESSION: LabSession = {
   inChargeName: "",
   courseCode: "",
   experimentTitle: "",
-  updatedAt: new Date().toISOString(),
+  updatedAt: "",
 };
 
 function readRouteFromPath(): ActiveRoute {
@@ -125,13 +125,27 @@ function mergeTicketLists(current: Ticket[], incoming: Ticket[]): Ticket[] {
   });
 }
 
+function isConfiguredSession(s: LabSession): boolean {
+  return (
+    s.id !== "SES-INIT" &&
+    (s.isOpen ||
+      Boolean(s.inChargeName?.trim()) ||
+      Boolean(s.experimentTitle?.trim()) ||
+      Boolean(s.id?.split("-").length > 4))
+  );
+}
+
 function mergeSessions(current: LabSession, incoming?: LabSession | null): LabSession {
   if (!incoming) return current;
-  const currentHasData = current.isOpen || Boolean(current.inChargeName?.trim()) || Boolean(current.experimentTitle?.trim());
-  const incomingHasData = incoming.isOpen || Boolean(incoming.inChargeName?.trim()) || Boolean(incoming.experimentTitle?.trim());
-  if (currentHasData && !incomingHasData) return current;
-  if (!currentHasData && incomingHasData) return incoming;
-  return (incoming.updatedAt || "").localeCompare(current.updatedAt || "") >= 0 ? incoming : current;
+  const currentConfigured = isConfiguredSession(current);
+  const incomingConfigured = isConfiguredSession(incoming);
+
+  // Never let a cold-start default/empty server session erase a real saved session
+  if (currentConfigured && !incomingConfigured) return current;
+  if (!currentConfigured && incomingConfigured) return incoming;
+  if (!current.updatedAt) return incoming;
+  if (!incoming.updatedAt) return current;
+  return incoming.updatedAt.localeCompare(current.updatedAt) >= 0 ? incoming : current;
 }
 
 /**
@@ -212,11 +226,32 @@ function writeStoredTickets(entries: Ticket[]): void {
 }
 
 function readStoredSession(): LabSession {
-  const parsed = readStoredJson<LabSession | null>(SESSION_STORAGE_KEY, null);
-  return parsed && typeof parsed.labName === "string" ? parsed : FALLBACK_SESSION;
+  const parsed = readStoredJson<Partial<LabSession> | null>(SESSION_STORAGE_KEY, null);
+  if (!parsed || typeof parsed !== "object") return FALLBACK_SESSION;
+  return {
+    id: typeof parsed.id === "string" && parsed.id ? parsed.id : FALLBACK_SESSION.id,
+    isOpen: Boolean(parsed.isOpen),
+    labName:
+      typeof parsed.labName === "string" && parsed.labName
+        ? parsed.labName
+        : FALLBACK_SESSION.labName,
+    date:
+      typeof parsed.date === "string" && parsed.date.length >= 4
+        ? parsed.date
+        : FALLBACK_SESSION.date,
+    timeSlot:
+      typeof parsed.timeSlot === "string" && parsed.timeSlot.trim()
+        ? parsed.timeSlot
+        : FALLBACK_SESSION.timeSlot,
+    inChargeName: typeof parsed.inChargeName === "string" ? parsed.inChargeName : "",
+    courseCode: typeof parsed.courseCode === "string" ? parsed.courseCode : "",
+    experimentTitle: typeof parsed.experimentTitle === "string" ? parsed.experimentTitle : "",
+    updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
+  };
 }
 
 function writeStoredSession(session: LabSession): void {
+  if (session.id === "SES-INIT" && !session.updatedAt) return;
   writeStoredJson(SESSION_STORAGE_KEY, session);
 }
 
@@ -399,6 +434,7 @@ export default function App() {
   useEffect(() => {
     let active = true;
     let source: EventSource | null = null;
+    let sseFailedCount = 0;
 
     async function bootstrap() {
       try {
@@ -409,6 +445,17 @@ export default function App() {
         // On Vercel, instant cross-tab sync is handled by localStorage `storage` events below.
         if (health.runtime !== "vercel-serverless") {
           source = new EventSource("/api/stream");
+          source.onopen = () => {
+            sseFailedCount = 0;
+          };
+          source.onerror = () => {
+            sseFailedCount += 1;
+            // Stop hammering reconnects if proxy blocks long-lived SSE streams
+            if (sseFailedCount >= 3 && source) {
+              source.close();
+              source = null;
+            }
+          };
           source.onmessage = (event) => {
             try {
               const payload = JSON.parse(event.data) as StreamPayload;

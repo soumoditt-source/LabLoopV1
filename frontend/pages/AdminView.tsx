@@ -44,9 +44,14 @@ export function AdminView({
   const [inChargeName, setInChargeName] = useState(session.inChargeName);
   const [experimentTitle, setExperimentTitle] = useState(session.experimentTitle);
   const lastSyncedRef = useRef<string>(session.updatedAt);
+  const formDirtyRef = useRef<boolean>(false);
 
   useEffect(() => {
-    if (session.updatedAt && session.updatedAt !== lastSyncedRef.current) {
+    if (
+      !formDirtyRef.current &&
+      session.updatedAt &&
+      session.updatedAt !== lastSyncedRef.current
+    ) {
       lastSyncedRef.current = session.updatedAt;
       setLabName(session.labName);
       setDate(session.date);
@@ -57,6 +62,7 @@ export function AdminView({
   }, [session]);
   const [savingSession, setSavingSession] = useState(false);
   const [sessionSaved, setSessionSaved] = useState<string | null>(null);
+  const [sessionError, setSessionError] = useState<string | null>(null);
 
   // Dynamic SOP uploader state
   const [showSopForm, setShowSopForm] = useState(false);
@@ -130,25 +136,35 @@ export function AdminView({
   };
 
   const handleSaveSession = async (isOpen: boolean) => {
-    setSavingSession(true);
+    setSessionError(null);
     setSessionSaved(null);
+    const cleanDate = date.trim() || new Date().toISOString().slice(0, 10);
+    const cleanTimeSlot = timeSlot.trim() || "10:00 AM – 12:30 PM";
+    setSavingSession(true);
     try {
       const res = await updateLabSession({
         labName,
-        date,
-        timeSlot,
-        inChargeName,
-        experimentTitle,
+        date: cleanDate,
+        timeSlot: cleanTimeSlot,
+        inChargeName: inChargeName.trim(),
+        experimentTitle: experimentTitle.trim(),
         isOpen,
       });
+      formDirtyRef.current = false;
       if (res.session) {
         lastSyncedRef.current = res.session.updatedAt;
         onSessionUpdated?.(res.session);
       }
+      setDate(cleanDate);
+      setTimeSlot(cleanTimeSlot);
       setSessionSaved(
         isOpen
-          ? `Session opened live for ${labName} (${date}, ${timeSlot}).`
+          ? `Session opened live for ${labName} (${cleanDate}, ${cleanTimeSlot}).`
           : "Session closed."
+      );
+    } catch (err) {
+      setSessionError(
+        err instanceof Error ? err.message : "Could not save session — please retry."
       );
     } finally {
       setSavingSession(false);
@@ -233,7 +249,10 @@ export function AdminView({
             </label>
             <select
               value={labName}
-              onChange={(e) => setLabName(e.target.value as LabDepartment)}
+              onChange={(e) => {
+                formDirtyRef.current = true;
+                setLabName(e.target.value as LabDepartment);
+              }}
               className="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs text-slate-900"
             >
               {LAB_DEPARTMENTS.map((l) => (
@@ -250,7 +269,10 @@ export function AdminView({
             <input
               type="text"
               value={inChargeName}
-              onChange={(e) => setInChargeName(e.target.value)}
+              onChange={(e) => {
+                formDirtyRef.current = true;
+                setInChargeName(e.target.value);
+              }}
               placeholder="e.g. Prof. S. Mukherjee"
               className="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs text-slate-900"
             />
@@ -262,7 +284,10 @@ export function AdminView({
             <input
               type="date"
               value={date}
-              onChange={(e) => setDate(e.target.value)}
+              onChange={(e) => {
+                formDirtyRef.current = true;
+                setDate(e.target.value);
+              }}
               className="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 font-mono text-xs text-slate-900"
             />
           </div>
@@ -273,7 +298,10 @@ export function AdminView({
             <input
               type="text"
               value={timeSlot}
-              onChange={(e) => setTimeSlot(e.target.value)}
+              onChange={(e) => {
+                formDirtyRef.current = true;
+                setTimeSlot(e.target.value);
+              }}
               placeholder="10:00 AM – 12:30 PM"
               className="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs text-slate-900"
             />
@@ -285,7 +313,10 @@ export function AdminView({
             <input
               type="text"
               value={experimentTitle}
-              onChange={(e) => setExperimentTitle(e.target.value)}
+              onChange={(e) => {
+                formDirtyRef.current = true;
+                setExperimentTitle(e.target.value);
+              }}
               placeholder="e.g. CRO Lissajous Figures & Probe Compensation"
               className="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs text-slate-900"
             />
@@ -313,6 +344,11 @@ export function AdminView({
               </button>
             )}
           </div>
+          {sessionError && (
+            <span className="text-xs font-medium text-red-700">
+              {sessionError}
+            </span>
+          )}
           {sessionSaved && (
             <span className="inline-flex items-center gap-1 text-xs text-emerald-700">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />

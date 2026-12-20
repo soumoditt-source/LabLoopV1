@@ -47,6 +47,7 @@ class LabLoopStore extends EventEmitter {
 
   constructor() {
     super();
+    this.setMaxListeners(50);
     this.session = this.buildDefaultSession();
     this.reset();
   }
@@ -84,11 +85,16 @@ class LabLoopStore extends EventEmitter {
   }
 
   public updateSession(patch: Partial<Omit<LabSession, "id" | "updatedAt">>): LabSession {
-    const date = patch.date ?? this.session.date;
+    const date = patch.date?.trim() || this.session.date || new Date().toISOString().slice(0, 10);
+    const labName = patch.labName ?? this.session.labName;
+    const timeSlot = patch.timeSlot?.trim() || this.session.timeSlot || "10:00 AM – 12:30 PM";
     this.session = {
       ...this.session,
       ...patch,
-      id: `SES-${date}-${(patch.labName ?? this.session.labName).replace(/\s+/g, "").slice(0, 4).toUpperCase()}`,
+      date,
+      labName,
+      timeSlot,
+      id: `SES-${date}-${labName.replace(/\s+/g, "").slice(0, 4).toUpperCase()}`,
       updatedAt: new Date().toISOString(),
     };
     this.emit("change", { type: "session_updated", session: this.session });
