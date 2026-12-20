@@ -15,7 +15,7 @@ import path from "node:path";
 import type { IndexedSopChunk } from "./mlEngine.ts";
 
 export const VECTOR_DIM = 256;
-const VECTOR_STORE_PATH = path.resolve(process.cwd(), "server/data/vector_store.json");
+const VECTOR_STORE_PATH = path.resolve(process.cwd(), "data/vector_store.json");
 
 export type VectorBackendMode = "upstash-vector" | "qdrant-cloud" | "local-vector";
 

@@ -35,8 +35,8 @@ jobs:
           node -e '
             const fs = require("fs");
             const crypto = require("crypto");
-            const uploaded = JSON.parse(fs.readFileSync("server/data/uploaded_sops.json", "utf8"));
-            const vec = JSON.parse(fs.readFileSync("server/data/vector_store.json", "utf8"));
+            const uploaded = JSON.parse(fs.readFileSync("data/uploaded_sops.json", "utf8"));
+            const vec = JSON.parse(fs.readFileSync("data/vector_store.json", "utf8"));
             const seen = new Set();
             let dups = 0;
             for (const c of uploaded) {

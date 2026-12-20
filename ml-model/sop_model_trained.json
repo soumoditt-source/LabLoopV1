@@ -1,7 +1,7 @@
 {
   "modelName": "LABLOOP-SOP-Hybrid-BM25-TFIDF-NB-v2",
-  "trainedAt": "2026-12-20T08:11:36.215Z",
-  "trainDurationMs": 135,
+  "trainedAt": "2026-12-20T08:54:24.891Z",
+  "trainDurationMs": 221,
   "algorithm": "Hybrid BM25 + TF-IDF Cosine + Multinomial Naive Bayes",
   "stats": {
     "totalChunks": 340,

@@ -13,8 +13,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test:flow": "tsx server/testFlow.ts",
-    "train:ml": "tsx server/mlSopModel.ts",
+    "test:flow": "tsx backend/testFlow.ts",
+    "train:ml": "tsx ml-model/mlSopModel.ts",
     "verify": "npm run lint && npm run test:flow && npm run build"
   },
   "dependencies": {

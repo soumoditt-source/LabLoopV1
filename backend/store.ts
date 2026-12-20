@@ -11,8 +11,8 @@
  */
 
 import { EventEmitter } from "node:events";
-import { getSeedSnapshot } from "./data/seedData.ts";
-import { evaluateFaultMemory, resetSopChunks } from "./ragRetriever.ts";
+import { getSeedSnapshot } from "../data/seedData.ts";
+import { evaluateFaultMemory, resetSopChunks } from "../ml-model/ragRetriever.ts";
 import { pickTopTechnician } from "./technicianMatcher.ts";
 import type {
   Asset,

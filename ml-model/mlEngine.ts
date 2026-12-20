@@ -6,7 +6,7 @@
  *  3. Multinomial Naive Bayes classifier predicting Lab Department + Instrument Class
  */
 
-import type { InstrumentClass, LabDepartment } from "./schemas/diagnosticSchema.ts";
+import type { InstrumentClass, LabDepartment } from "../backend/schemas/diagnosticSchema.ts";
 
 export interface IndexedSopChunk {
   chunkId: string;

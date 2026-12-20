@@ -10,8 +10,8 @@
  */
 
 import { GoogleGenAI } from "@google/genai";
-import type { ManualChunk } from "./ragRetriever.ts";
-import { toCitation } from "./ragRetriever.ts";
+import type { ManualChunk } from "../ml-model/ragRetriever.ts";
+import { toCitation } from "../ml-model/ragRetriever.ts";
 import {
   ClarificationQuestionSchema,
   DiagnosticTreeSchema,

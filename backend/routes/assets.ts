@@ -9,13 +9,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Router } from "express";
-import manualsRaw from "../data/manuals.json" with { type: "json" };
-import { evaluateFaultMemory, getAllSopChunks } from "../ragRetriever.ts";
+import manualsRaw from "../../data/manuals.json" with { type: "json" };
+import { evaluateFaultMemory, getAllSopChunks } from "../../ml-model/ragRetriever.ts";
 import { store } from "../store.ts";
 
 export const assetsRouter = Router();
 
-const MANUAL_CACHE_PATH = path.resolve(process.cwd(), "server/data/manualCache.json");
+const MANUAL_CACHE_PATH = path.resolve(process.cwd(), "data/manualCache.json");
 const CACHE_TTL_MS = 60 * 60 * 1000;
 
 assetsRouter.get("/assets", (_req, res) => {

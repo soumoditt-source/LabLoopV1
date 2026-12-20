@@ -17,7 +17,7 @@ import {
   evaluateFaultMemory,
   retrieveManualChunks,
   toCitation,
-} from "../ragRetriever.ts";
+} from "../../ml-model/ragRetriever.ts";
 import { runSafetyGate } from "../safetyGate.ts";
 import {
   DiagnosticRequestSchema,

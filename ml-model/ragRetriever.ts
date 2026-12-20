@@ -11,8 +11,8 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import manualsRaw from "./data/manuals.json" with { type: "json" };
-import uploadedSopsRaw from "./data/uploaded_sops.json" with { type: "json" };
+import manualsRaw from "../data/manuals.json" with { type: "json" };
+import uploadedSopsRaw from "../data/uploaded_sops.json" with { type: "json" };
 import { mlEngine, type IndexedSopChunk, type LabClassification, type RetrievalHit } from "./mlEngine.ts";
 import {
   getVectorStatus,
@@ -27,12 +27,12 @@ import type {
   InstrumentClass,
   LabDepartment,
   Ticket,
-} from "./schemas/diagnosticSchema.ts";
+} from "../backend/schemas/diagnosticSchema.ts";
 
 export type ManualChunk = IndexedSopChunk;
 export { getVectorStatus, searchSopVectors };
 
-const UPLOADED_SOPS_PATH = path.resolve(process.cwd(), "server/data/uploaded_sops.json");
+const UPLOADED_SOPS_PATH = path.resolve(process.cwd(), "data/uploaded_sops.json");
 
 /**
  * Generates a normalized content fingerprint so uploading the same PDF twice

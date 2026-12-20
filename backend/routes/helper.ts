@@ -14,7 +14,7 @@ import {
   getMlMetrics,
   retrieveManualHits,
   toCitation,
-} from "../ragRetriever.ts";
+} from "../../ml-model/ragRetriever.ts";
 import { runSafetyGate } from "../safetyGate.ts";
 import { LabDepartmentEnum, ProviderModeEnum } from "../schemas/diagnosticSchema.ts";
 import { store, VISUAL_QUOTA_LIMIT } from "../store.ts";

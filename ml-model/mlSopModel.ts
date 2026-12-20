@@ -16,12 +16,12 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import manualsRaw from "./data/manuals.json" with { type: "json" };
-import uploadedSopsRaw from "./data/uploaded_sops.json" with { type: "json" };
+import manualsRaw from "../data/manuals.json" with { type: "json" };
+import uploadedSopsRaw from "../data/uploaded_sops.json" with { type: "json" };
 import { mlEngine, type IndexedSopChunk } from "./mlEngine.ts";
 import { rebuildLocalVectorStore } from "./qdrantRag.ts";
 
-const OUTPUT_PATH = path.resolve(process.cwd(), "server/data/sop_model_trained.json");
+const OUTPUT_PATH = path.resolve(process.cwd(), "ml-model/sop_model_trained.json");
 
 export function trainAndSaveSmallSopModel() {
   const uploaded = Array.isArray(uploadedSopsRaw) ? (uploadedSopsRaw as IndexedSopChunk[]) : [];

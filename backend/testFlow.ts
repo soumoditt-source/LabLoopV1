@@ -8,7 +8,7 @@
  */
 
 import assert from "node:assert/strict";
-import { classifyLabQuery, evaluateFaultMemory, getMlMetrics, retrieveManualChunks } from "./ragRetriever.ts";
+import { classifyLabQuery, evaluateFaultMemory, getMlMetrics, retrieveManualChunks } from "../ml-model/ragRetriever.ts";
 import { runSafetyGate } from "./safetyGate.ts";
 import { store, VISUAL_QUOTA_LIMIT } from "./store.ts";
 import { pickTopTechnician, scoreTechnician } from "./technicianMatcher.ts";

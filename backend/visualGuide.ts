@@ -11,7 +11,7 @@
  */
 
 import { GoogleGenAI } from "@google/genai";
-import type { IndexedSopChunk } from "./mlEngine.ts";
+import type { IndexedSopChunk } from "../ml-model/mlEngine.ts";
 
 export interface KeyframeStep {
   frameNumber: number;

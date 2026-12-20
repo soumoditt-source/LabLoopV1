@@ -11,7 +11,7 @@
  *  - Never permits unsafe instructions (opening chassis, floating scope ground, etc.).
  */
 
-import type { IndexedSopChunk } from "../mlEngine.ts";
+import type { IndexedSopChunk } from "../../ml-model/mlEngine.ts";
 
 export interface PromptAssetTicket {
   id: string;

@@ -21,14 +21,14 @@ import {
   getMlMetrics,
   getVectorStatus,
   searchSopVectors,
-} from "../ragRetriever.ts";
+} from "../../ml-model/ragRetriever.ts";
 import {
   AttendanceCreateSchema,
   InstrumentClassEnum,
   LabDepartmentEnum,
   SopChunkInputSchema,
 } from "../schemas/diagnosticSchema.ts";
-import type { IndexedSopChunk } from "../mlEngine.ts";
+import type { IndexedSopChunk } from "../../ml-model/mlEngine.ts";
 import { store } from "../store.ts";
 
 export const adminRouter = Router();

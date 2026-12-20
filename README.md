@@ -170,36 +170,59 @@ Open your deployed URL and confirm:
 
 ---
 
-## 6. Clean Repository Structure
+## 6. Clean, Exclusive Folder Structure
+
+Every major area of LABLOOP sits in its own clearly named top-level folder with its own `README.md`:
 
 ```text
 labloop/
-├── api/index.ts                      # Vercel serverless wrapper exporting Express app
-├── server/
-│   ├── aiProvider.ts                 # Gemini -> Mistral -> OpenRouter -> Offline triage failover
-│   ├── mlEngine.ts                   # Pure TS BM25 + TF-IDF Cosine + Multinomial Naive Bayes
-│   ├── mlSopModel.ts                 # CLI trainer -> compiles sop_model_trained.json & vector_store.json
-│   ├── qdrantRag.ts                  # Adaptive Vector DB (Upstash HYBRID / Qdrant / Local)
-│   ├── ragRetriever.ts               # Static + disk SOP loader, SHA-256 dedup, lab detector, Fault Memory
-│   ├── safetyGate.ts                 # Deterministic PRE_AI & POST_AI hazard lockout engine
-│   ├── technicianMatcher.ts          # Explainable formula: 0.50*skill + 0.30*avail - 0.20*load
-│   ├── store.ts                      # Live SSE broadcaster, duplicate merge, 5/day quota
-│   ├── visualGuide.ts                # Free-first 6/9-panel animated procedure poster generator
-│   ├── testFlow.ts                   # 7/7 deterministic & ML smoke test suite
-│   ├── data/                         # Bundled 340-chunk corpus, vectors, trained ML & demo seed
-│   ├── routes/                       # admin.ts, assets.ts, helper.ts, tickets.ts, triage.ts
-│   └── schemas/diagnosticSchema.ts   # Shared Zod contracts
-├── src/
-│   ├── App.tsx                       # Persistent zero-reset shell, role badge & 60fps scroll bar
-│   ├── pages/                        # WelcomePage, StudentView, AdminView, TechnicianView, QrCodesPage
-│   ├── components/                   # LabScientistBot, ScrollProgressBar, InstrumentHelperChat, etc.
-│   └── lib/                          # Typed API client, voice recognition & offline welcome voice
-├── vercel.json                       # Vercel build, serverless function & SPA rewrite rules
-├── .env.example                      # Empty environment variable template (zero secrets)
-├── PPT.md                            # Complete 12-slide Hack Sangram winning deck blueprint
-├── INFORMATION_BRIEF.md              # Judge Q&A, scoring matrix, business & social impact
-├── PRESENTATION_SPEECH.md            # Timed 3-minute stage pitch script
-└── DEVELOPMENT_LOG.md                # Engineering milestones & scaling roadmap
+├── README.md                     # Main overview, 3D architecture, tech stack & Vercel guide
+├── frontend/                     # ALL React 19 UI code (pages, components, hooks, styles)
+│   ├── README.md
+│   ├── App.tsx · main.tsx · index.css · types.ts
+│   ├── pages/                    # WelcomePage, StudentView, AdminView, TechnicianView, QrCodesPage
+│   ├── components/               # LabScientistBot, ScrollProgressBar, InstrumentHelperChat, etc.
+│   ├── lib/                      # Typed API client + browser voice hooks
+│   └── data/                     # Sample QR tag metadata (demoSamples.ts)
+├── backend/                      # ALL Express API routes, Safety Gate, routing & tests
+│   ├── README.md
+│   ├── routes/                   # admin.ts, assets.ts, helper.ts, tickets.ts, triage.ts
+│   ├── schemas/                  # Shared Zod validation contracts (diagnosticSchema.ts)
+│   ├── prompts/                  # AI system prompt templates
+│   └── safetyGate.ts · technicianMatcher.ts · aiProvider.ts · visualGuide.ts · store.ts · testFlow.ts
+├── ml-model/                     # ALL local ML & Vector RAG engine + compiled model artifact
+│   ├── README.md
+│   ├── mlEngine.ts               # Pure TS BM25 + TF-IDF Cosine + Multinomial Naive Bayes
+│   ├── mlSopModel.ts             # Offline CLI trainer (~135 ms CPU)
+│   ├── sop_model_trained.json    # Compiled artifact (4,105 vocab tokens, 340 chunks)
+│   ├── qdrantRag.ts              # Adaptive Vector DB (Upstash HYBRID / Qdrant / Local)
+│   └── ragRetriever.ts           # Static + disk loader, SHA-256 dedup, lab detector, Fault Memory
+├── data/                         # ALL permanently bundled SOP manuals, vectors & seed data
+│   ├── README.md
+│   ├── uploaded_sops.json        # 322 unique PDF chunks (0 duplicates)
+│   ├── manuals.json              # 18 curated base SOP chunks (5 honest stubs)
+│   ├── vector_store.json         # 340 normalized cosine vector records
+│   └── manualCache.json · seedData.ts
+├── assets/                       # ALL static images & downloadable sample fault photos
+│   ├── README.md
+│   └── images/                   # CRO, PSU, Hazard Wire & DMM demo photos
+├── information-briefs/           # ALL judge briefs, pitch deck, speech & developer maps
+│   ├── README.md
+│   ├── PPT.md                    # 12-slide Hack Sangram winning deck blueprint
+│   ├── INFORMATION_BRIEF.md      # Scorecard mapping, impact & 16 judge Q&As
+│   ├── PRESENTATION_SPEECH.md    # Timed 3-minute stage pitch script
+│   ├── DEVELOPMENT_LOG.md        # Engineering milestones & scaling roadmap
+│   ├── FILE_GUIDE.md             # Full file-by-file directory reference
+│   └── API_KEYS_TEMPLATE.api     # Empty API key checklist
+├── api/index.ts                  # Vercel serverless wrapper forwarding /api/* -> server.ts
+├── .github/workflows/ci.yml      # GitHub Actions CI/CD verification pipeline
+├── server.ts                     # Express API launcher
+├── index.html                    # Vite HTML entry -> /frontend/main.tsx
+├── vite.config.ts                # Vite 8 build config (copies assets/ -> dist/assets/)
+├── vercel.json                   # Vercel config (bom1 region, 30s timeout, rewrites)
+├── package.json                  # v2.0.0 scripts & dependencies
+├── tsconfig.json                 # TypeScript config
+└── .env.example                  # Clean empty env template (zero secrets)
 ```
 
 ---
@@ -220,18 +243,20 @@ labloop/
 
 ```bash
 npm install
-npx tsx server/mlSopModel.ts   # Rebuild compiled ML artifact + clean 340-vector store (~135 ms)
-npm run test:flow              # Run 7/7 deterministic & ML smoke checks
-npm run lint                   # Strict TypeScript check (tsc --noEmit)
-npm run build                  # Production Vite build -> dist/
-npm run dev                    # Start Express API + Vite frontend on http://localhost:3000
+npm run train:ml      # Rebuild ml-model/sop_model_trained.json + data/vector_store.json (~135 ms)
+npm run test:flow     # Run 7/7 deterministic & ML smoke checks
+npm run lint          # Strict TypeScript check (tsc --noEmit)
+npm run build         # Production Vite build -> dist/
+npm run verify        # Run lint + test:flow + build in one command
+npm run dev           # Start Express API + Vite frontend on http://localhost:3000
 ```
 
 ---
 
 ## 9. Complete Documentation Suite
 
-- [`PPT.md`](./PPT.md) — **12-slide final presentation deck** (layout, bullets, diagrams & speaker notes)
-- [`PRESENTATION_SPEECH.md`](./PRESENTATION_SPEECH.md) — Timed 3-minute stage pitch script
-- [`INFORMATION_BRIEF.md`](./INFORMATION_BRIEF.md) — Judging scorecard matrix, business/social impact & 16 judge Q&As
+- [`information-briefs/PPT.md`](./information-briefs/PPT.md) — **12-slide final presentation deck** (layout, bullets, diagrams & speaker notes)
+- [`information-briefs/PRESENTATION_SPEECH.md`](./information-briefs/PRESENTATION_SPEECH.md) — Timed 3-minute stage pitch script
+- [`information-briefs/INFORMATION_BRIEF.md`](./information-briefs/INFORMATION_BRIEF.md) — Judging scorecard matrix, business/social impact & 16 judge Q&As
+- [`information-briefs/FILE_GUIDE.md`](./information-briefs/FILE_GUIDE.md) — Complete developer directory guide
 - [`.env.example`](./.env.example) — Exact empty `.env` structure ready for local & Vercel deployment

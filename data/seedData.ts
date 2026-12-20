@@ -6,7 +6,7 @@
  * Author: Team Fullstack Shinobi (Soumoditya Das & Rajashri Chowdhury)
  */
 
-import type { Asset, Technician, Ticket } from "../schemas/diagnosticSchema.ts";
+import type { Asset, Technician, Ticket } from "../backend/schemas/diagnosticSchema.ts";
 
 export const SEED_ASSETS: Asset[] = [
   {

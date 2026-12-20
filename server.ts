@@ -11,13 +11,13 @@ import "dotenv/config";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
-import { getMlMetrics, getVectorStatus } from "./server/ragRetriever.ts";
-import { adminRouter } from "./server/routes/admin.ts";
-import { assetsRouter } from "./server/routes/assets.ts";
-import { helperRouter } from "./server/routes/helper.ts";
-import { ticketsRouter } from "./server/routes/tickets.ts";
-import { triageRouter } from "./server/routes/triage.ts";
-import { store } from "./server/store.ts";
+import { getMlMetrics, getVectorStatus } from "./ml-model/ragRetriever.ts";
+import { adminRouter } from "./backend/routes/admin.ts";
+import { assetsRouter } from "./backend/routes/assets.ts";
+import { helperRouter } from "./backend/routes/helper.ts";
+import { ticketsRouter } from "./backend/routes/tickets.ts";
+import { triageRouter } from "./backend/routes/triage.ts";
+import { store } from "./backend/store.ts";
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 3000);
@@ -65,7 +65,7 @@ app.get("/api/health/readiness", (_req, res) => {
         ? "openrouter"
         : "offline-replay";
 
-  const imagesDir = path.resolve(process.cwd(), "src/assets/images");
+  const imagesDir = path.resolve(process.cwd(), "assets/images");
   const expectedAssets = [
     "cro_no_waveform_1797709597841.jpg",
     "psu_overcurrent_1797709597844.jpg",
