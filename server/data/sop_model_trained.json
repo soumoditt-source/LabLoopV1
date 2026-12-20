@@ -1,0 +1,3128 @@
+{
+  "modelName": "LABLOOP-SOP-Hybrid-BM25-TFIDF-NB-v2",
+  "trainedAt": "2026-12-20T08:11:36.215Z",
+  "trainDurationMs": 135,
+  "algorithm": "Hybrid BM25 + TF-IDF Cosine + Multinomial Naive Bayes",
+  "stats": {
+    "totalChunks": 340,
+    "uploadedPdfChunks": 322,
+    "baseCuratedChunks": 18,
+    "groundedChunks": 335,
+    "pendingManualUploadStubs": 5,
+    "vectorRecordsBuilt": 340,
+    "vocabularySize": 4105,
+    "labsCovered": [
+      "Instrumentation & ECE Lab",
+      "Chemistry Lab",
+      "Physics Lab",
+      "Bio Lab"
+    ],
+    "labDistribution": {
+      "Instrumentation & ECE Lab": 211,
+      "Chemistry Lab": 81,
+      "Physics Lab": 46,
+      "Bio Lab": 2
+    }
+  },
+  "sourceDocuments": [
+    "283_EEM LAb manual-madhab.pdf",
+    "LABORATORY_MANUAL.pdf",
+    "ChemistryLabSOP.pdf",
+    "Electrical Measurements Lab Manual.pdf",
+    "EMI-lab.pdf",
+    "Lab Safety _ Security.pdf",
+    "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+    "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+    "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)",
+    "IIIT Delhi ECE Lab Safety & Security Manual",
+    "CET BPUT EEM Lab Manual (Dr. M.C. Tripathy) & MRCET EM Lab Manual",
+    "CET BPUT EEM Lab Manual & MRCET EM Lab Manual",
+    "MRCET Electrical Measurements Lab Manual & CET BPUT EEM Lab Manual",
+    "DC Power Supply SOP (Stub — Keysight E3631A / Scientech PSD3003)",
+    "Digital Multimeter SOP (Stub — UGC/AICTE Standard)",
+    "RTU Kota Engineering Physics Lab Manual (HEAS Dept)",
+    "CBSE Essential Chemistry Lab SOP (NEP 2020) & Master SOP",
+    "LABLOOP Master Operational SOP (Quantitative Chemistry)",
+    "UGC Life Science Lab Standard (Stub — Pending Dept PDF)"
+  ],
+  "compactIndex": [
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 1",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 2",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P3",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 3",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P4",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 4",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P5-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 5",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P5-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 5",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P6",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P7",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 7",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P8",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 8",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P9",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 9",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P10",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 10",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P11",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 11",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P12-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 12",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P12-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 12",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P13-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 13",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P13-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 13",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P14",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 14",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P15-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 15",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P15-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 15",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P16-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 16",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P16-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 16",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P17",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 17",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P18",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 18",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P19",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 19",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P20",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 20",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P21",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 21",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P22",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 22",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P23",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "function_generator",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 23",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P24",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 24",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P25",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "function_generator",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 25",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P26-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 26",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P26-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 26",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-283-EEM-LAB-MANUAL-M-MXVK6NT2-P27",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "283_EEM LAb manual-madhab.pdf",
+      "pageRef": "Page 27",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 1",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 2",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P3",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 3",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P4",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "ph_meter",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 4",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P5",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 5",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P6-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P6-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P7",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 7",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P8-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 8",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P8-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 8",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P9",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 9",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P10",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 10",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P11",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 11",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P12-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 12",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P12-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 12",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P13",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 13",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P14",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 14",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P15",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 15",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P16-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 16",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P16-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 16",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P17",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 17",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P18",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 18",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P19",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 19",
+      "pendingManualUpload": false,
+      "keywordCount": 6
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P20",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 20",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P21",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 21",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P22-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 22",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P22-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 22",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P23",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 23",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P24",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 24",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P25",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 25",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P26-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 26",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P26-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 26",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P27",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 27",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P28",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 28",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P29",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 29",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P30",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 30",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P31",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 31",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P32",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 32",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P33-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 33",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P33-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 33",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P34-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 34",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P34-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 34",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P35-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 35",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P35-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 35",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P36",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 36",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P37-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 37",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P37-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 37",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P38-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 38",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P38-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 38",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P39-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 39",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P39-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 39",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P40-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 40",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P40-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 40",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P41-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 41",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P41-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 41",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P42",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 42",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P43-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 43",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P43-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 43",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P44-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 44",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P44-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 44",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P45-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 45",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P45-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 45",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P46-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 46",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P46-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 46",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P47-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 47",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P47-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 47",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P48",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 48",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P49-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 49",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P49-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 49",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LABORATORY-MANUAL-MXVK6OCR-P50",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "LABORATORY_MANUAL.pdf",
+      "pageRef": "Page 50",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 1",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P2-S1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 2",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P2-S2",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 2",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P3",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "micropipette",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 3",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P4",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 4",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P5",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "micropipette",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 5",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P6",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P7",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 7",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P8",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 8",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-CHEMISTRYLABSOP-MXVK6OJ4-P9",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "ChemistryLabSOP.pdf",
+      "pageRef": "Page 9",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 1",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 2",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P3",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 3",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P4",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 4",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P5",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 5",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P6-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P6-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P7",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 7",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P8",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 8",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P9",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 9",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P10",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 10",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P11",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 11",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P12",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 12",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P13",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 13",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P14",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 14",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P15",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 15",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P16",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 16",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P17",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 17",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P18",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 18",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P19",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 19",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P20",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 20",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P21",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 21",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P22",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 22",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P23",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 23",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P24",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 24",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P25",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 25",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P26",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 26",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P27",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 27",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P28",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 28",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P29",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 29",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P30",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 30",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P31",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 31",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P32",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 32",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P33",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 33",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P34",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 34",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P35",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 35",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P36",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 36",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P37",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 37",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P38",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 38",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P39",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 39",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P40",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 40",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P41",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 41",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P42",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 42",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P43",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 43",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P44",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 44",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P45",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 45",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P46",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 46",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P47",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 47",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ELECTRICAL-MEASUREME-MXVK6P4V-P48",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Electrical Measurements Lab Manual.pdf",
+      "pageRef": "Page 48",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 1",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 2",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P3",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 3",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P4",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 4",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P5",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 5",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P6",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P7",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 7",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P8",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 8",
+      "pendingManualUpload": false,
+      "keywordCount": 9
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P9",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 9",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P10",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 10",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P11",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 11",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P12",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 12",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P13",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 13",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P14",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 14",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P15",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 15",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P16",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 16",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P17",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 17",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P18",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "micropipette",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 18",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P19",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "micropipette",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 19",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P20",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 20",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P21",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 21",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P22",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 22",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P23",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 23",
+      "pendingManualUpload": false,
+      "keywordCount": 11
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P24",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 24",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P25",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 25",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P26",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 26",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P27",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 27",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P28-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 28",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P28-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 28",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P29",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 29",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P30",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 30",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P31",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 31",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P32-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 32",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P32-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 32",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P33",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 33",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P34",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 34",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P35",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 35",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P36",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 36",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P37",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 37",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P38",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 38",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P39",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 39",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P40",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 40",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P41",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 41",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P42",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 42",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P43",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 43",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P44",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 44",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P45",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 45",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P46",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 46",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P47",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 47",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-EMI-LAB-MXVK6PE5-P48",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "EMI-lab.pdf",
+      "pageRef": "Page 48",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LAB-SAFETY-SECURITY-MXVK6PGD-P2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Lab Safety _ Security.pdf",
+      "pageRef": "Page 2",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LAB-SAFETY-SECURITY-MXVK6PGD-P3",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Lab Safety _ Security.pdf",
+      "pageRef": "Page 3",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-LAB-SAFETY-SECURITY-MXVK6PGD-P4",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Lab Safety _ Security.pdf",
+      "pageRef": "Page 4",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P1",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 1",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P2",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 2",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P3",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 3",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P4-S1",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 4",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P4-S2",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 4",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P5",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 5",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P6",
+      "lab": "Physics Lab",
+      "instrumentClass": "spectrometer",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P7",
+      "lab": "Physics Lab",
+      "instrumentClass": "spectrometer",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 7",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P8",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 8",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P9",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 9",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P10",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 10",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P11",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 11",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P12",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 12",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P13",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 13",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P14",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 14",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P15",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 15",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P16",
+      "lab": "Physics Lab",
+      "instrumentClass": "spectrometer",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 16",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P17",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 17",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P18",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 18",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P19",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 19",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P20",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 20",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P21-S1",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 21",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P21-S2",
+      "lab": "Physics Lab",
+      "instrumentClass": "vernier_screw",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 21",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P22",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 22",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P23",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 23",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P24",
+      "lab": "Physics Lab",
+      "instrumentClass": "spectrometer",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 24",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P25-S1",
+      "lab": "Physics Lab",
+      "instrumentClass": "spectrometer",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 25",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P25-S2",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 25",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P26",
+      "lab": "Physics Lab",
+      "instrumentClass": "spectrometer",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 26",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P27",
+      "lab": "Physics Lab",
+      "instrumentClass": "spectrometer",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 27",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P28",
+      "lab": "Physics Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 28",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P29",
+      "lab": "Physics Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 29",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P30",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 30",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P31",
+      "lab": "Physics Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 31",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P32",
+      "lab": "Physics Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 32",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P33",
+      "lab": "Physics Lab",
+      "instrumentClass": "spectrometer",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 33",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P34",
+      "lab": "Physics Lab",
+      "instrumentClass": "vernier_screw",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 34",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P35",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 35",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P36",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 36",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P37",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 37",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P38",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 38",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P39",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 39",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-ENGINEERING-PHYSICS--MXVK6NJ2-P40",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "Engineering-Physics-Experiments-Lab-Manual-1 _1_.pdf",
+      "pageRef": "Page 40",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 1",
+      "pendingManualUpload": false,
+      "keywordCount": 8
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P3",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 3",
+      "pendingManualUpload": false,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P4",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 4",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P5-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 5",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P5-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 5",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P6-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P6-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 6",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P7",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 7",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P8",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 8",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P9",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 9",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P10",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 10",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P11",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 11",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P12",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 12",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P13",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 13",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P14-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 14",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P14-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 14",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P15-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 15",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P15-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 15",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P16",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 16",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P17",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 17",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P18",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 18",
+      "pendingManualUpload": false,
+      "keywordCount": 9
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P19",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 19",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P20",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 20",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P21",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 21",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P22",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 22",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P23",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 23",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P24",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 24",
+      "pendingManualUpload": false,
+      "keywordCount": 8
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P25",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 25",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P26",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 26",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P27",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 27",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P28",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 28",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P29",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 29",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P30",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 30",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P31",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 31",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P32",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 32",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P33",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 33",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P34",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 34",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P35",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 35",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P36",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 36",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P37",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 37",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P38",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 38",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P39",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 39",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P40",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 40",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P41",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 41",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P42",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 42",
+      "pendingManualUpload": false,
+      "keywordCount": 7
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P43",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 43",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P44",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 44",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P45",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 45",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P46",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 46",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P47",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 47",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P48-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 48",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P48-S2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 48",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P49",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 49",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P50",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 50",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P51",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 51",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P52",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 52",
+      "pendingManualUpload": false,
+      "keywordCount": 8
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P53",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 53",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P54",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 54",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P55",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 55",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P56",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 56",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P57",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 57",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P58",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 58",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P59",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 59",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PDF-TBS1000B-USER-MANUAL-MXVK5SS6-P60",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "TBS1000B-User-Manual-077088601_2 _1_.pdf",
+      "pageRef": "Page 60",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "CRO-S1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)",
+      "pageRef": "pp. vii–x, 5, 115, 130",
+      "pendingManualUpload": false,
+      "keywordCount": 14
+    },
+    {
+      "chunkId": "CRO-M1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)",
+      "pageRef": "pp. 10–11, 14, 20–22, 102–103, 111–112, 139–140",
+      "pendingManualUpload": false,
+      "keywordCount": 13
+    },
+    {
+      "chunkId": "CRO-M2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)",
+      "pageRef": "pp. 3–6, 123–124",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "CRO-M3",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "oscilloscope",
+      "sourceDoc": "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)",
+      "pageRef": "pp. 7, 23–25, 53–58, 73–75, 110, 137",
+      "pendingManualUpload": false,
+      "keywordCount": 13
+    },
+    {
+      "chunkId": "ECE-SAF-1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "IIIT Delhi ECE Lab Safety & Security Manual",
+      "pageRef": "pp. 2–4",
+      "pendingManualUpload": false,
+      "keywordCount": 14
+    },
+    {
+      "chunkId": "EEM-KEL-1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "CET BPUT EEM Lab Manual (Dr. M.C. Tripathy) & MRCET EM Lab Manual",
+      "pageRef": "BPUT pp. 4–5 · MRCET pp. 14–16",
+      "pendingManualUpload": false,
+      "keywordCount": 9
+    },
+    {
+      "chunkId": "EEM-BRG-1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "CET BPUT EEM Lab Manual & MRCET EM Lab Manual",
+      "pageRef": "BPUT pp. 6–14 · MRCET pp. 10–13, 20–23",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "EEM-PWR-1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "MRCET Electrical Measurements Lab Manual & CET BPUT EEM Lab Manual",
+      "pageRef": "BPUT pp. 14–27 · MRCET pp. 5–9, 17–19, 30–48",
+      "pendingManualUpload": false,
+      "keywordCount": 20
+    },
+    {
+      "chunkId": "PSU-M1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "DC Power Supply SOP (Stub — Keysight E3631A / Scientech PSD3003)",
+      "pageRef": "Pending manual PDF upload",
+      "pendingManualUpload": true,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PSU-M2",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "dc_power_supply",
+      "sourceDoc": "DC Power Supply SOP (Stub — Keysight E3631A / Scientech PSD3003)",
+      "pageRef": "Pending manual PDF upload",
+      "pendingManualUpload": true,
+      "keywordCount": 8
+    },
+    {
+      "chunkId": "DMM-M1",
+      "lab": "Instrumentation & ECE Lab",
+      "instrumentClass": "multimeter",
+      "sourceDoc": "Digital Multimeter SOP (Stub — UGC/AICTE Standard)",
+      "pageRef": "Pending manual PDF upload",
+      "pendingManualUpload": true,
+      "keywordCount": 10
+    },
+    {
+      "chunkId": "PHY-OPT-1",
+      "lab": "Physics Lab",
+      "instrumentClass": "spectrometer",
+      "sourceDoc": "RTU Kota Engineering Physics Lab Manual (HEAS Dept)",
+      "pageRef": "pp. 6, 14–16, 24–27",
+      "pendingManualUpload": false,
+      "keywordCount": 13
+    },
+    {
+      "chunkId": "PHY-INT-1",
+      "lab": "Physics Lab",
+      "instrumentClass": "vernier_screw",
+      "sourceDoc": "RTU Kota Engineering Physics Lab Manual (HEAS Dept)",
+      "pageRef": "pp. 8–13, 20–23",
+      "pendingManualUpload": false,
+      "keywordCount": 12
+    },
+    {
+      "chunkId": "PHY-SEM-1",
+      "lab": "Physics Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "RTU Kota Engineering Physics Lab Manual (HEAS Dept)",
+      "pageRef": "pp. 17–19, 28–40",
+      "pendingManualUpload": false,
+      "keywordCount": 16
+    },
+    {
+      "chunkId": "CHEM-SAF-1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "unknown",
+      "sourceDoc": "CBSE Essential Chemistry Lab SOP (NEP 2020) & Master SOP",
+      "pageRef": "CBSE pp. 3–5, 8–9 · Master SOP pp. 2–4",
+      "pendingManualUpload": false,
+      "keywordCount": 17
+    },
+    {
+      "chunkId": "CHEM-TIT-1",
+      "lab": "Chemistry Lab",
+      "instrumentClass": "titration_burette",
+      "sourceDoc": "LABLOOP Master Operational SOP (Quantitative Chemistry)",
+      "pageRef": "Master SOP p. 3",
+      "pendingManualUpload": false,
+      "keywordCount": 15
+    },
+    {
+      "chunkId": "BIO-MIC-1",
+      "lab": "Bio Lab",
+      "instrumentClass": "compound_microscope",
+      "sourceDoc": "UGC Life Science Lab Standard (Stub — Pending Dept PDF)",
+      "pageRef": "Pending manual PDF upload",
+      "pendingManualUpload": true,
+      "keywordCount": 11
+    },
+    {
+      "chunkId": "BIO-CENT-1",
+      "lab": "Bio Lab",
+      "instrumentClass": "centrifuge",
+      "sourceDoc": "UGC Life Science Lab Standard (Stub — Pending Dept PDF)",
+      "pageRef": "Pending manual PDF upload",
+      "pendingManualUpload": true,
+      "keywordCount": 10
+    }
+  ],
+  "sanityChecks": [
+    {
+      "query": "oscilloscope no waveform flat line CH1",
+      "prediction": "Instrumentation & ECE Lab"
+    },
+    {
+      "query": "spectrometer diffraction grating mercury wavelength",
+      "prediction": "Physics Lab"
+    },
+    {
+      "query": "EDTA titration burette water hardness",
+      "prediction": "Chemistry Lab"
+    },
+    {
+      "query": "centrifuge rotor balance vibration",
+      "prediction": "Bio Lab"
+    }
+  ]
+}

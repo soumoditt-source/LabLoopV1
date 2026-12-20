@@ -1,0 +1,6 @@
+{
+  "name": "LABLOOP",
+  "description": "Zero-form multimodal laboratory maintenance and guided troubleshooting with deterministic safety gates, manual grounding, fault memory, and explainable technician dispatch.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

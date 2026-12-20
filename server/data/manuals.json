@@ -1,0 +1,375 @@
+[
+  {
+    "chunkId": "CRO-S1",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "Digital Storage Oscilloscope (TBS1000B / TBS1000B-EDU)",
+    "instrumentClass": "oscilloscope",
+    "symptomKeywords": ["smoke", "burning", "burn", "spark", "shock", "exposed wire", "melted", "fire", "short circuit", "float", "ground", "cat ii", "300v", "chassis"],
+    "topic": "Electrical & Ground-Referenced Probe Safety",
+    "sourceDoc": "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)",
+    "section": "Important Safety Information / TPP Probe Safety",
+    "pageRef": "pp. vii–x, 5, 115, 130",
+    "pending_manual_upload": false,
+    "content": "TBS1000B oscilloscopes are ground-referenced instruments rated 300 V_RMS CAT II max input voltage (1 MΩ || 20 pF). Do NOT float the probe reference lead above earth ground (0 V). Keep fingers behind the probe finger guard, never operate without covers, and immediately turn off and unplug the power cord if damage, smoke, or burning smell is suspected.",
+    "quickCheck": "Is the chassis intact, power cord grounded, and probe reference lead attached strictly to earth ground (0 V)?",
+    "procedureSteps": [
+      "Keep fingers strictly behind the finger guard on TPP0051/0101/0201 passive probes (p. 5).",
+      "Inspect probe cable insulation and BNC shell for cracks or exposed metal before powering on (p. viii).",
+      "Connect the probe BNC to the scope first, then attach the reference clip to earth potential (0 V) before touching the test point (p. ix).",
+      "Never exceed 300 V_RMS CAT II input rating (p. 115). If smoke, sparks, or burning smell occur, unplug immediately and stop all checks."
+    ]
+  },
+  {
+    "chunkId": "CRO-M1",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "Digital Storage Oscilloscope (TBS1000B / TBS1000B-EDU)",
+    "instrumentClass": "oscilloscope",
+    "symptomKeywords": ["no waveform", "no trace", "flat line", "blank", "nothing", "trigger", "autoset", "ground coupling", "ch1", "channel 1", "default setup", "scan", "roll"],
+    "topic": "No Trace / Flat Line & Trigger Checks",
+    "sourceDoc": "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)",
+    "section": "Trigger Controls, Vertical Menus & Default Setup",
+    "pageRef": "pp. 10–11, 14, 20–22, 102–103, 111–112, 139–140",
+    "pending_manual_upload": false,
+    "content": "If a flat line or no waveform appears: press Default Setup (resets CH1 ON, DC coupling, BW Limit Off, 10X attenuation, Auto trigger), verify Trigger Mode is AUTO (not NORMAL waiting for trigger) or press Force Trig, check channel coupling is DC or AC (not Ground, which disconnects input to 0 V), and press Autoset (hold >1.5 s for Autorange). Note: time base >=100 ms/div in Auto mode enters Scan/Roll mode.",
+    "quickCheck": "Is CH1 enabled, coupling set to DC/AC (not Ground), and Trigger Mode set to AUTO with Autoset tested?",
+    "procedureSteps": [
+      "Verify power LED and display acquisition readout show Run (not Stop) (p. 10).",
+      "Press Default Setup to restore 10X attenuation, DC coupling, BW Limit Off, and Edge/Auto trigger (pp. 139–140).",
+      "Open CH1 Vertical Menu and confirm Coupling is DC or AC, never Ground (p. 111).",
+      "Set Trigger Menu -> Mode to AUTO, or press Force Trig to confirm baseline sweep (pp. 14, 102, 106).",
+      "Press Autoset once to auto-scale vertical, horizontal, and trigger settings (p. 78)."
+    ]
+  },
+  {
+    "chunkId": "CRO-M2",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "Digital Storage Oscilloscope (TBS1000B / TBS1000B-EDU)",
+    "instrumentClass": "oscilloscope",
+    "symptomKeywords": ["probe", "comp", "compensation", "attenuation", "10x", "1x", "square wave", "amplitude", "wrong voltage", "functional check", "p2220", "tpp"],
+    "topic": "Functional Check, Probe Attenuation & PROBE COMP",
+    "sourceDoc": "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)",
+    "section": "Functional Check, Manual Probe Compensation & Attenuation",
+    "pageRef": "pp. 3–6, 123–124",
+    "pending_manual_upload": false,
+    "content": "Verify scope health via PROBE COMP (~5 V pk-pk at 1 kHz square wave). Match probe menu attenuation (1 -> Probe -> Voltage -> Attenuation -> 10X) to the physical probe switch (note: P2220 at 1X limits bandwidth to 6 MHz). Adjust the trimmer using only an insulated adjustment tool until square edges are flat (not over- or under-compensated).",
+    "quickCheck": "Does the CH1 menu attenuation (10X) match the physical probe switch and show a flat 5 V @ 1 kHz square wave on PROBE COMP?",
+    "procedureSteps": [
+      "Lock the TPP0051/0101/0201 or P2220 probe onto CH1 BNC (twist right to lock) (p. 3).",
+      "Press 1 -> Probe -> Voltage -> Attenuation -> 10X to match the probe switch (p. 6).",
+      "Clip probe tip to PROBE COMP (~5 V @ 1 kHz) and ground lead to PROBE COMP chassis terminal (pp. 4–5).",
+      "Press Autoset and inspect for a flat-top 5 V pk-pk, 1 kHz square wave (p. 5).",
+      "If rounded or spiked, adjust trimmer only with an insulated tool while connected to PROBE COMP (p. 124)."
+    ]
+  },
+  {
+    "chunkId": "CRO-M3",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "Digital Storage Oscilloscope (TBS1000B / TBS1000B-EDU)",
+    "instrumentClass": "oscilloscope",
+    "symptomKeywords": ["calibration", "self cal", "drift", "offset", "noise", "aliasing", "nyquist", "peak detect", "average", "sample", "fft", "usb", "save"],
+    "topic": "Self Calibration, Acquisition Modes, Aliasing & FFT",
+    "sourceDoc": "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)",
+    "section": "Self Calibration, Acquire Modes & FFT",
+    "pageRef": "pp. 7, 23–25, 53–58, 73–75, 110, 137",
+    "pending_manual_upload": false,
+    "content": "Run Utility -> Do Self Cal after 20-minute warmup with all probes disconnected (takes ~2 min; run whenever ambient temp shifts >=5 °C). Use Sample for normal waveforms, Peak Detect to capture narrow glitches and limit aliasing, Average (4/16/64/128) to reduce random noise. FFT uses center 2048 points (Hanning/Flattop/Rectangular windows); keep signal below Nyquist (half sample rate) to prevent aliasing. Clean exterior only with dampened cloth or 75% isopropyl alcohol.",
+    "quickCheck": "Has the scope warmed up 20 minutes with inputs disconnected before Self Cal, and is Peak Detect or Average chosen appropriately?",
+    "procedureSteps": [
+      "Disconnect all probes/cables from CH1 and CH2, let scope warm up 20 minutes, then run Utility -> Do Self Cal (pp. 7, 110).",
+      "Use Acquire -> Sample for standard traces, Peak Detect for narrow glitches/aliasing checks, or Average (4–128) for noisy signals (pp. 23, 73–74).",
+      "Enable 20 MHz BW Limit in Vertical Menu when high-frequency noise obscures low-frequency signals (p. 112).",
+      "For FFT, center 2048 points, choose Hanning (frequency) or Flattop (amplitude), and increase Horizontal Scale to exceed 2× highest frequency (pp. 53–58)."
+    ]
+  },
+  {
+    "chunkId": "ECE-SAF-1",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "ECE Workbench, ESD & Soldering Station",
+    "instrumentClass": "unknown",
+    "symptomKeywords": ["safety", "esd", "static", "wrist strap", "soldering", "iron", "polarity", "capacitor", "discharge", "wet hands", "gloves", "emergency", "eyewash", "spill"],
+    "topic": "ECE Personal Electrical Safety, ESD & Soldering Precautions",
+    "sourceDoc": "IIIT Delhi ECE Lab Safety & Security Manual",
+    "section": "Personal Safety, Component Safety & Soldering",
+    "pageRef": "pp. 2–4",
+    "pending_manual_upload": false,
+    "content": "Always de-energize circuits and discharge capacitors before wiring or touching components. If live work is unavoidable, use one hand with dry hands and insulating gloves. Wear grounded anti-static wrist straps for CMOS/ICs, verify polarity of electrolytic capacitors, start test meters on the HIGHEST range for unknown signals, keep soldering iron contact <=2 seconds (always return to stand), and never touch tips to check heat.",
+    "quickCheck": "Is power OFF, capacitors discharged, polarity double-checked, and meter set to highest range before energizing?",
+    "procedureSteps": [
+      "Turn off supply and discharge stored energy (capacitors) before changing wiring (p. 2).",
+      "Ground yourself with an anti-static wrist strap when handling ICs/MOSFETs (pp. 2–3).",
+      "Double-check circuit polarity (especially electrolytic capacitors) and get instructor approval before power ON (p. 3).",
+      "Set test instruments to the correct function and highest range before measuring unknown values (p. 3).",
+      "Keep soldering pencil contact under 2 seconds and return iron to its protective stand (p. 3)."
+    ]
+  },
+  {
+    "chunkId": "EEM-KEL-1",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "Kelvin's Double Bridge (Low Resistance)",
+    "instrumentClass": "unknown",
+    "symptomKeywords": ["kelvin", "double bridge", "low resistance", "vbk-02", "lead resistance", "galvanometer", "null", "0.1 ohm", "ratio arm"],
+    "topic": "Low Resistance Measurement (0.1 Ω – 1.0 Ω) via Kelvin's Double Bridge",
+    "sourceDoc": "CET BPUT EEM Lab Manual (Dr. M.C. Tripathy) & MRCET EM Lab Manual",
+    "section": "Experiment 1 (BPUT) / Experiment 4 (MRCET)",
+    "pageRef": "BPUT pp. 4–5 · MRCET pp. 14–16",
+    "pending_manual_upload": false,
+    "content": "Kelvin's Double Bridge eliminates parasitic connecting-lead resistance r using dual ratio arms (P/Q = p/q) for four-terminal low resistors (0.1 Ω to 1.0 Ω). Balance formula: R = (P/Q) × S. Keep galvanometer zeroed mechanically first, press key momentarily while increasing sensitivity gradually as null is approached, and verify circuit before switching DC power ON.",
+    "quickCheck": "Are four-terminal connections separated (current outer, potential inner) and galvanometer zero-adjusted before powering on?",
+    "procedureSteps": [
+      "Verify all circuit connections and ensure power switch is OFF before wiring (BPUT p. 3).",
+      "Mechanically zero the galvanometer pointer with the coil free (MRCET p. 15).",
+      "Connect unknown resistor R and standard resistor S across the four-terminal posts (BPUT p. 5).",
+      "Select lowest multiplier range, press galvanometer key momentarily, and adjust dials S/fine/main until null deflection (MRCET p. 15).",
+      "Switch OFF power before disconnecting or measuring resistance at S (BPUT p. 5)."
+    ]
+  },
+  {
+    "chunkId": "EEM-BRG-1",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "AC Bridges (Maxwell / Schering / Anderson) & DC Potentiometer",
+    "instrumentClass": "unknown",
+    "symptomKeywords": ["maxwell", "schering", "anderson", "inductance", "capacitance", "dissipation", "potentiometer", "standardize", "1.018", "crompton", "bridge", "null"],
+    "topic": "AC Inductance/Capacitance Bridges & DC Potentiometer Calibration",
+    "sourceDoc": "CET BPUT EEM Lab Manual & MRCET EM Lab Manual",
+    "section": "Exp 2A/2B/3 (BPUT) · Exp 3/6 (MRCET)",
+    "pageRef": "BPUT pp. 6–14 · MRCET pp. 10–13, 20–23",
+    "pending_manual_upload": false,
+    "content": "Maxwell's bridge measures low-Q inductance (L1 = (R2/R4)L3). Schering's bridge measures capacitance & dielectric loss independently of frequency (Cx = B·Cs/A, Rx = A·Cp/Cs). Anderson's bridge measures inductance via headphones/CRO null (5 Vpp @ 1 kHz, ±12 V DC). DC Crompton Potentiometer requires standardization against a ~1.0186 V standard cell before calibrating PMMC voltmeters/ammeters.",
+    "quickCheck": "Did you standardize the DC potentiometer at 1.0186 V (or apply 5 Vpp 1 kHz AC excitation for AC bridges) before logging null readings?",
+    "procedureSteps": [
+      "Keep all variable dials at zero and power OFF during patch-cord wiring.",
+      "For Maxwell/Schering: connect ±12 V DC supply and set function generator to 5 Vpp, 1 kHz sine wave (BPUT pp. 7, 9).",
+      "For DC Potentiometer: standardize against standard cell (~1.018 V / 1.0186 V) until galvanometer reads zero (BPUT p. 12, MRCET p. 11).",
+      "Adjust coarse/fine ratio knobs iteratively until minimum sound / zero galvanometer deflection.",
+      "Power OFF supplies before switching between calibration modes or disconnecting leads."
+    ]
+  },
+  {
+    "chunkId": "EEM-PWR-1",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "Energy Meter, CT/PT, Oil Tester, Q-Meter, LVDT & Strain Gauge",
+    "instrumentClass": "unknown",
+    "symptomKeywords": ["energy meter", "kwh", "1500", "wattmeter", "phantom", "ct", "current transformer", "pt", "oil", "dielectric", "30kv", "lvdt", "strain gauge", "q-meter", "mt4090", "spectrum", "hms-x", "b-h", "hysteresis", "iron loss"],
+    "topic": "Power Meters, Instrument Transformers, Oil Breakdown & Transducers",
+    "sourceDoc": "MRCET Electrical Measurements Lab Manual & CET BPUT EEM Lab Manual",
+    "section": "Exp 4–8 (BPUT) · Exp 1, 5, 9–16 (MRCET)",
+    "pageRef": "BPUT pp. 14–27 · MRCET pp. 5–9, 17–19, 30–48",
+    "pending_manual_upload": false,
+    "content": "Safety critical: NEVER leave a Current Transformer (CT) secondary open (MRCET p. 33) and always start Variac at 0 V before applying 230 V AC. Energy Meter: 1500 rev/kWh, % error = [(E1-E2)/E2]×100. Dielectric Oil Tester: 4 mm electrode gap, acceptable breakdown >=30 kV (MRCET p. 18). Iron Loss B-H curve: set CRO to XY mode with NV 6108 tracer (BPUT p. 17). LVDT & Strain Gauge trainers require 10-minute initial warmup and ZERO/CAL adjustment (MRCET pp. 39, 42).",
+    "quickCheck": "Is the Variac at 0 V, CT secondary properly loaded (never open!), and trainer warmed up 10 minutes (LVDT/strain)?",
+    "procedureSteps": [
+      "Verify Variac/autotransformer knob is fully at zero and mains switch is OFF before wiring (MRCET pp. 6, 8, 26).",
+      "For CT/PT tests, confirm CT secondary is closed through burden/ammeter before energizing (MRCET p. 33).",
+      "For Dielectric Oil Testing, clean vessel thoroughly, set 4 mm gap with gauge, and record flashover trip voltage (pass >=30 kV) (MRCET p. 18).",
+      "For LVDT/Strain Gauge kits, warm up 10 min, adjust ZERO/CAL potentiometers, then log incremental steps (MRCET pp. 39, 42).",
+      "For B-H Hysteresis loop, put CRO in XY mode and rotate H-balance/DC balance anticlockwise before powering on (BPUT p. 17)."
+    ]
+  },
+  {
+    "chunkId": "PSU-M1",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "Dual-Output Benchtop DC Power Supply",
+    "instrumentClass": "dc_power_supply",
+    "symptomKeywords": ["power supply", "psu", "no output", "zero output", "0v", "cc", "constant current", "red led", "overcurrent", "current limit", "cv", "dropped"],
+    "topic": "Zero Output / Constant Current (CC) LED Active",
+    "sourceDoc": "DC Power Supply SOP (Stub — Keysight E3631A / Scientech PSD3003)",
+    "section": "Output Protection & Current Limit (Pending Vendor PDF)",
+    "pageRef": "Pending manual PDF upload",
+    "pending_manual_upload": true,
+    "disclaimer": "Pending manual PDF upload — verify exact page number in your department's Keysight/Scientech PSU manual before lab deployment.",
+    "content": "When voltage drops near 0 V and the red CC (Constant Current) indicator lights, check if the current-limit knob is turned fully down or the connected load is shorted. Disconnect the load before testing open-circuit voltage in CV mode.",
+    "quickCheck": "Does the CC LED turn OFF and voltage return once the load cables are disconnected?",
+    "procedureSteps": [
+      "Turn Output OFF before changing wiring or inspecting terminals.",
+      "Disconnect external load leads from the + and − banana jacks.",
+      "Turn current-limit knob moderately up (e.g. 0.5 A) and re-enable Output to check CV mode.",
+      "If voltage still reads 0 V with no load attached, escalate to technician."
+    ]
+  },
+  {
+    "chunkId": "PSU-M2",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "Dual-Output Benchtop DC Power Supply",
+    "instrumentClass": "dc_power_supply",
+    "symptomKeywords": ["blank display", "no power", "dead", "won't turn on", "fuse", "mains", "iec", "dark screen"],
+    "topic": "Blank Display / Mains Input Check",
+    "sourceDoc": "DC Power Supply SOP (Stub — Keysight E3631A / Scientech PSD3003)",
+    "section": "Mains Power & Fuse Inspection (Pending Vendor PDF)",
+    "pageRef": "Pending manual PDF upload",
+    "pending_manual_upload": true,
+    "disclaimer": "Pending manual PDF upload — verify exact page number and rated fuse value in your department PSU manual before lab deployment.",
+    "content": "If the power supply display stays blank, verify wall socket power with a known-good device and confirm the rear IEC cord is fully seated. Unplug before inspecting the external fuse holder—students must NEVER open the PSU chassis.",
+    "quickCheck": "Is the wall outlet energized and rear IEC cord firmly seated? Do not open the chassis.",
+    "procedureSteps": [
+      "Verify the bench socket power switch is ON using another known-working outlet.",
+      "Switch PSU OFF and firmly reseat the rear IEC mains cord.",
+      "Do NOT open the power supply enclosure or bypass any blown fuse—escalate to a lab technician."
+    ]
+  },
+  {
+    "chunkId": "DMM-M1",
+    "lab": "Instrumentation & ECE Lab",
+    "instrument": "Digital Multimeter (True-RMS)",
+    "instrumentClass": "multimeter",
+    "symptomKeywords": ["multimeter", "dmm", "blank display", "no reading", "ol", "fuse", "battery", "amp", "continuity", "voltage"],
+    "topic": "Multimeter Safe Operation & Blank Display Check",
+    "sourceDoc": "Digital Multimeter SOP (Stub — UGC/AICTE Standard)",
+    "section": "Safe Measurement & Battery/Fuse Check (Pending Vendor PDF)",
+    "pageRef": "Pending manual PDF upload",
+    "pending_manual_upload": true,
+    "disclaimer": "Pending manual PDF upload — verify exact model ratings (CAT II/III, fuse amperage) in your multimeter PDF before lab deployment.",
+    "content": "Always start on the highest range when measuring unknown quantities (IIIT Delhi ECE Safety p. 3). Never connect red lead in the A/mA jack across a voltage source. For blank display, verify rotary dial is not OFF and report low-battery/fuse replacement to a technician.",
+    "quickCheck": "Is the red lead in V/Ω (never A) and rotary dial rotated out of OFF?",
+    "procedureSteps": [
+      "Verify red probe is in V/Ω/Hz terminal (never in A/mA when checking voltage).",
+      "Inspect test leads for cracked insulation or exposed copper.",
+      "Rotate selector dial to highest AC/DC voltage range before probing.",
+      "If LCD stays blank or flashes low battery, tag instrument for technician service."
+    ]
+  },
+  {
+    "chunkId": "PHY-OPT-1",
+    "lab": "Physics Lab",
+    "instrument": "Spectrometer, Prism & Diffraction Grating",
+    "instrumentClass": "spectrometer",
+    "symptomKeywords": ["spectrometer", "prism", "grating", "minimum deviation", "mercury", "telescope", "collimator", "slit", "vernier", "least count", "physics", "wavelength", "dispersive"],
+    "topic": "Spectrometer Setup, Grating Wavelength & Prism Dispersive Power",
+    "sourceDoc": "RTU Kota Engineering Physics Lab Manual (HEAS Dept)",
+    "section": "Experiment 3 (Grating) & Experiment 6 (Prism)",
+    "pageRef": "pp. 6, 14–16, 24–27",
+    "pending_manual_upload": false,
+    "content": "Never touch optical faces of prisms, gratings, or lenses (p. 6). Focus telescope eyepiece on cross-wires and distant object for parallel rays, align narrow collimator slit, and level prism table with a spirit level. Grating: λ = (e+b)·sinθ / n (15,000 LPI => 1.69×10⁻⁴ cm; Vernier LC = 1 min). Prism dispersive power: ω = (μv − μr)/(μy − 1), μ = sin((A+δm)/2)/sin(A/2).",
+    "quickCheck": "Are telescope and collimator separately adjusted for parallel rays and prism table leveled with a spirit level?",
+    "procedureSteps": [
+      "Never touch polished glass faces of prism, diffraction grating, or eyepiece lenses (p. 6).",
+      "Focus telescope eyepiece on cross-wires, then focus on a distant object to receive parallel rays (p. 14).",
+      "Illuminate narrow slit with mercury/sodium lamp and adjust collimator until sharp slit appears (pp. 14, 25).",
+      "Level prism table with spirit level; clamp table & telescope before reading BOTH verniers V1 and V2 (pp. 16, 26).",
+      "Compute λ = (e+b)sinθ/n for grating or ω = (μv−μr)/(μy−1) for prism dispersive power."
+    ]
+  },
+  {
+    "chunkId": "PHY-INT-1",
+    "lab": "Physics Lab",
+    "instrument": "Michelson Interferometer, Newton's Rings & Sextant",
+    "instrumentClass": "vernier_screw",
+    "symptomKeywords": ["michelson", "interferometer", "newton", "rings", "fringes", "sodium", "backlash", "micrometer", "screw gauge", "vernier", "travelling microscope", "sextant"],
+    "topic": "Interferometry, Newton's Rings & Least-Count Reading",
+    "sourceDoc": "RTU Kota Engineering Physics Lab Manual (HEAS Dept)",
+    "section": "Exp 1 (Michelson), Exp 2 (Newton's Rings) & Exp 5 (Sextant)",
+    "pageRef": "pp. 8–13, 20–23",
+    "pending_manual_upload": false,
+    "content": "Michelson Interferometer: λ = 2(x2−x1)/N; coincide pinhole image pair to obtain circular fringes. Newton's Rings: λ = (D²_{n+p} − D²_n)/(4pR) using travelling microscope (LC = 0.001 cm, sodium 5893 Å). CRITICAL: always rotate micrometer screw or microscope in ONE direction only to eliminate backlash error! Physics record books must exclude methods/procedures (record Object, Diagram, Table, Calculations, Precautions only — p. 5).",
+    "quickCheck": "Are you turning the micrometer/microscope in one direction only to avoid backlash error?",
+    "procedureSteps": [
+      "Clean glass plate/lens surfaces gently without touching optical faces with bare fingers (pp. 6, 13).",
+      "Determine least count first (LC = 1 MSD / N; travelling microscope LC = 0.001 cm) (p. 12).",
+      "Focus eyepiece sharply on cross-wire before aligning ring tangents or fringe centers (pp. 10, 13).",
+      "Move micrometer/microscope continuously in ONE direction only to avoid backlash error (pp. 10, 13)."
+    ]
+  },
+  {
+    "chunkId": "PHY-SEM-1",
+    "lab": "Physics Lab",
+    "instrument": "P-N Diode Band Gap, RC Circuit, He-Ne Laser, Optical Fiber & Hall Effect",
+    "instrumentClass": "unknown",
+    "symptomKeywords": ["band gap", "diode", "semiconductor", "rc", "capacitor", "charging", "discharging", "time constant", "laser", "he-ne", "coherence", "optical fiber", "numerical aperture", "hall effect", "gauss", "magnet"],
+    "topic": "Solid-State, RC Transient, Laser & Optical Fiber Experiments",
+    "sourceDoc": "RTU Kota Engineering Physics Lab Manual (HEAS Dept)",
+    "section": "Experiments 4, 7, 8, 9 & 10",
+    "pageRef": "pp. 17–19, 28–40",
+    "pending_manual_upload": false,
+    "content": "P-N Band Gap: reverse-bias diode, heat calorimeter bath max 70–80 °C, cool slowly (ΔEg = 0.198·slope; Ge 0.72 eV, Si 1.10 eV). RC Time Constant: τ = RC (0.63V0 charging, 0.37V0 discharging); keep ammeter centered to prevent needle bend on discharge. He-Ne Laser Coherence: NEVER look directly into the laser beam (p. 34). Optical Fiber NA = d/√(4l²+d²). Hall Effect: R_H = V_H·t/(I_x·B_z), keep sample current within safe limit (p. 40).",
+    "quickCheck": "Is the calorimeter below 80 °C, laser beam pointed strictly away from eyes, and Hall sample current within rated limit?",
+    "procedureSteps": [
+      "Band gap: reverse bias diode, cap bath heating at 70–80 °C, log current vs temperature during slow cooling (pp. 17–19).",
+      "RC transient: choose center-zero ammeter and log V, I every 15 s for charging (0.63 V0) and discharging (0.37 V0) (pp. 28–31).",
+      "He-Ne laser / Optical fiber: NEVER view laser beam directly; clamp detector and handle fiber gently to prevent cracks (pp. 34, 37).",
+      "Hall Effect: do not disturb crystal once aligned; keep excitation current within permissible limits (p. 40)."
+    ]
+  },
+  {
+    "chunkId": "CHEM-SAF-1",
+    "lab": "Chemistry Lab",
+    "instrument": "Chemistry Lab Storage, Fume Hood & Safety SOP",
+    "instrumentClass": "unknown",
+    "symptomKeywords": ["chemistry", "acid", "nitric", "hno3", "hcl", "h2so4", "fume hood", "fume cupboard", "spill", "waste", "bunsen", "burner", "hot glass", "goggles", "gloves", "storage", "segregation"],
+    "topic": "Chemical Segregation, Fume Hood & Emergency Safety",
+    "sourceDoc": "CBSE Essential Chemistry Lab SOP (NEP 2020) & Master SOP",
+    "section": "Infrastructure, Chemical Segregation & Safety Guidelines",
+    "pageRef": "CBSE pp. 3–5, 8–9 · Master SOP pp. 2–4",
+    "pending_manual_upload": false,
+    "content": "Min 600 sq ft lab with 2 wide unobstructed exit doors, 3 ft aisles, 2 exhaust fans, 2 fire extinguishers, 2 first aid kits. Store acids in dedicated acid cabinet (Nitric acid HNO3 strictly isolated), toxics in lockable poison cabinet, volatiles in ventilated cabinet, and flammables in approved flammable cabinet. Wear goggles/gloves, NEVER taste/smell chemicals, NEVER return unused chemicals to original stock bottles, never immerse hot glassware in cold water, and observe heated vessels sideways.",
+    "quickCheck": "Are safety goggles/gloves worn, volatile reactions inside the fume hood, and unused chemicals kept out of stock bottles?",
+    "procedureSteps": [
+      "Wear safety goggles, lab coat, and appropriate gloves before handling acids or reagents (CBSE p. 8).",
+      "Keep nitric acid (HNO3) isolated from other acids/organics; store toxics/flammables in designated locked cabinets (CBSE p. 5).",
+      "Perform volatile or toxic fume reactions strictly inside the fume cupboard (CBSE p. 5).",
+      "Never look directly into a heated test tube or immerse hot glassware in cold water (CBSE p. 9).",
+      "Unplug electrical devices by grasping the plug (never the cord) with dry hands, and wash hands with soap before exit (CBSE p. 9)."
+    ]
+  },
+  {
+    "chunkId": "CHEM-TIT-1",
+    "lab": "Chemistry Lab",
+    "instrument": "Titration Setup (EDTA, Dichromate & Potentiometric)",
+    "instrumentClass": "titration_burette",
+    "symptomKeywords": ["titration", "burette", "pipette", "edta", "water hardness", "eriochrome", "wine red", "clear blue", "dichromate", "rust", "iron", "potentiometric", "endpoint", "meniscus", "conical flask"],
+    "topic": "Analytical Titration Protocols & Volumetric Glassware Rules",
+    "sourceDoc": "LABLOOP Master Operational SOP (Quantitative Chemistry)",
+    "section": "Section 5: Analytical Titration Protocols",
+    "pageRef": "Master SOP p. 3",
+    "pending_manual_upload": false,
+    "content": "Glassware rule: wash pipettes with distilled water and rinse with test solution — NEVER blow out the last drop; wash conical flasks with distilled water and NEVER rinse with test solution before titration. EDTA Water Hardness: 25 cm³ sample + 3 cm³ NH3-NH4Cl buffer (pH 10) + Eriochrome Black-T -> titrate wine red to clear blue (ppm CaCO3). Iron in Rust: boil in HCl, SnCl2 dropwise until yellow vanishes, HgCl2 silky white precipitate, titrate vs K2Cr2O7. Potentiometric (Fe2+/K2Cr2O7): plot ΔE/ΔV first derivative peak for equivalence point.",
+    "quickCheck": "Was the pipette rinsed with test solution (no blow-out) and the conical flask rinsed ONLY with distilled water?",
+    "procedureSteps": [
+      "Rinse burette and pipette with the solution they will hold; never blow out the last calibrated drop from the pipette.",
+      "Wash conical flask ONLY with distilled water — never rinse with analyte/test solution.",
+      "Remove air bubble from burette nozzle tip and record initial lower-meniscus reading at eye level.",
+      "Add titrant dropwise near endpoint (EDTA: wine red -> clear blue; Potentiometric: locate ΔE/ΔV peak).",
+      "Repeat for two concordant titres and dispose waste in covered chemical bins (never sink-dump concentrated acids)."
+    ]
+  },
+  {
+    "chunkId": "BIO-MIC-1",
+    "lab": "Bio Lab",
+    "instrument": "Compound Optical Microscope",
+    "instrumentClass": "compound_microscope",
+    "symptomKeywords": ["microscope", "blurry", "slide", "objective", "oil immersion", "100x", "focus", "lens", "bio", "biology", "eyepiece"],
+    "topic": "Compound Microscope Focusing & Objective Care",
+    "sourceDoc": "UGC Life Science Lab Standard (Stub — Pending Dept PDF)",
+    "section": "Microscopy Standard Operation",
+    "pageRef": "Pending manual PDF upload",
+    "pending_manual_upload": true,
+    "disclaimer": "Pending manual PDF upload — confirm exact objective care rules with your department Biology Lab PDF before deployment.",
+    "content": "Always start on lowest-power objective (4X/10X) using coarse focus first, then switch to 40X using FINE focus only. Never use coarse focus on 40X/100X or touch glass lenses with bare fingers. Clean oil-immersion 100X objectives immediately after use with lens paper only.",
+    "quickCheck": "Did you begin at 4X/10X and switch strictly to FINE focus at 40X/100X?",
+    "procedureSteps": [
+      "Carry microscope with two hands (arm + base) and inspect power cord.",
+      "Place slide securely on stage, start with 4X/10X objective, and adjust condenser iris.",
+      "Focus using coarse knob only at low power; switch strictly to fine focus at 40X/100X.",
+      "Wipe immersion oil gently with dry lens tissue only, lower stage, and switch lamp OFF."
+    ]
+  },
+  {
+    "chunkId": "BIO-CENT-1",
+    "lab": "Bio Lab",
+    "instrument": "Benchtop Centrifuge",
+    "instrumentClass": "centrifuge",
+    "symptomKeywords": ["centrifuge", "vibration", "shake", "balance", "rpm", "rotor", "lid", "bio", "tube", "pipette"],
+    "topic": "Centrifuge Tube Balancing & Lid Safety",
+    "sourceDoc": "UGC Life Science Lab Standard (Stub — Pending Dept PDF)",
+    "section": "Centrifuge Operation & Vibration Check",
+    "pageRef": "Pending manual PDF upload",
+    "pending_manual_upload": true,
+    "disclaimer": "Pending manual PDF upload — confirm rotor RPM limits with your department Centrifuge PDF before deployment.",
+    "content": "Always load matched tubes symmetrically across the rotor with equal mass (use a water balance tube for odd samples). Close and lock the lid securely before starting. If loud rattling or bench vibration occurs, STOP immediately and never open the lid until the rotor stops completely.",
+    "quickCheck": "Are tubes symmetrically balanced by equal volume/mass and the rotor lid locked?",
+    "procedureSteps": [
+      "Match sample tubes symmetrically opposite each other (use a water dummy tube if odd count).",
+      "Inspect rubber cushions and rotor chamber for cracked glass or moisture.",
+      "Latch lid fully, set target RPM & timer below rated maximum, and stay until full speed stabilizes.",
+      "Wait until rotor reads 0 RPM before opening lid; stop immediately on abnormal vibration."
+    ]
+  }
+]

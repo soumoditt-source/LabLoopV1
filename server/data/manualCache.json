@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-12-19T21:01:35.256Z",
+  "ttlMs": 3600000,
+  "authoritativeDocs": [
+    "Tektronix TBS1000B / TBS1000B-EDU User Manual (077-0886-01)"
+  ],
+  "totalIndexedChunks": 18,
+  "groundedChunks": 13,
+  "pendingUploadCount": 5,
+  "pendingStubs": [
+    {
+      "chunkId": "PSU-M1",
+      "instrument": "Dual-Output Benchtop DC Power Supply",
+      "sourceDoc": "DC Power Supply SOP (Stub — Keysight E3631A / Scientech PSD3003)",
+      "pendingManualUpload": true
+    },
+    {
+      "chunkId": "PSU-M2",
+      "instrument": "Dual-Output Benchtop DC Power Supply",
+      "sourceDoc": "DC Power Supply SOP (Stub — Keysight E3631A / Scientech PSD3003)",
+      "pendingManualUpload": true
+    },
+    {
+      "chunkId": "DMM-M1",
+      "instrument": "Digital Multimeter (True-RMS)",
+      "sourceDoc": "Digital Multimeter SOP (Stub — UGC/AICTE Standard)",
+      "pendingManualUpload": true
+    },
+    {
+      "chunkId": "BIO-MIC-1",
+      "instrument": "Compound Optical Microscope",
+      "sourceDoc": "UGC Life Science Lab Standard (Stub — Pending Dept PDF)",
+      "pendingManualUpload": true
+    },
+    {
+      "chunkId": "BIO-CENT-1",
+      "instrument": "Benchtop Centrifuge",
+      "sourceDoc": "UGC Life Science Lab Standard (Stub — Pending Dept PDF)",
+      "pendingManualUpload": true
+    }
+  ],
+  "cacheHit": false
+}

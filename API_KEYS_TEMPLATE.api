@@ -1,0 +1,80 @@
+# =============================================================================
+# LABLOOP v1 — API KEYS TEMPLATE (.api)
+# Developed by Team Fullstack Shinobi
+# (Soumoditya Das — Team Leader | Rajashri Chowdhury — Ideator, Helper, Speaker,
+#  Presentation Lead & Helping Developer)
+# =============================================================================
+# Empty, ready-to-fill checklist of every optional/primary API key to attach
+# when deploying LABLOOP locally or on external hosting.
+#
+# HOW TO USE:
+#   1. Copy the variable names into your local `.env` file (NEVER commit real keys).
+#   2. Fill ONLY the keys you want active — optional keys fall back gracefully.
+#   3. Already working out of the box with ZERO API keys:
+#        - Pollinations Turbo & Flux (9:16 / 16:9 visual SOP poster generation)
+#        - Local ML SOP Engine (BM25 + TF-IDF Cosine + Multinomial Naive Bayes)
+#        - Deterministic Offline Replay Fallback (intake + grounded decision tree)
+#        - Browser Web Speech API (offline welcome voice + mic dictation)
+#        - Automatic in-memory SSE live store + Excel (.xlsx) export
+#
+#   FREE FALLBACK MODELS IF GEMINI API IS DOWN OR QUOTA-EXCEEDED:
+#     1. OpenRouter (free tier, wired in server/aiProvider.ts):
+#          OPENROUTER_MODEL=google/gemma-3-27b-it:free
+#          Endpoint: https://openrouter.ai/api/v1/chat/completions
+#     2. Mistral Free Tier: MISTRAL_MODEL=mistral-small-latest
+#     3. Pollinations Text (zero key, optional add-on): https://text.pollinations.ai/
+#     4. Local Ollama (100% offline, optional): ollama run llama3.2:3b
+#     5. Built-in Offline Replay Fallback (active automatically with zero network)
+# =============================================================================
+
+# --- 1. Primary Multimodal AI (Vision + Structured JSON) ---------------------
+# Consumed in: server/aiProvider.ts & server/visualGuide.ts (optional image mode)
+GEMINI_API_KEY=
+
+# --- 2. Optional Secondary Chat/Vision LLM Fallback --------------------------
+# Consumed in: server/aiProvider.ts
+MISTRAL_API_KEY=
+MISTRAL_MODEL=mistral-small-latest
+
+# --- 3. Optional OpenRouter LLM Fallback -------------------------------------
+# Consumed in: server/aiProvider.ts
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=google/gemma-3-27b-it:free
+
+# --- 4. Optional Image Generation Providers (Visual SOP Posters) -------------
+# Note: Pollinations Turbo/Flux require NO key and run first automatically.
+# Consumed in: server/visualGuide.ts
+HF_TOKEN=
+HF_IMAGE_MODEL=black-forest-labs/FLUX.1-schnell
+
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_API_TOKEN=
+CLOUDFLARE_IMAGE_MODEL=@cf/black-forest-labs/flux-1-schnell
+
+# --- 5. Optional Free Vector Database (Qdrant Cloud Free Tier) ---------------
+# When omitted, LABLOOP automatically uses its built-in local vector store
+# (server/data/vector_store.json) for PDF uploads and semantic RAG search.
+# Consumed in: server/qdrantRag.ts
+QDRANT_URL=
+QDRANT_API_KEY=
+QDRANT_COLLECTION=labloop_sops
+
+# --- 6. Optional Persistent Database (Firebase Firestore + Web Client) -------
+# When omitted, LABLOOP runs automatically on its live in-memory SSE store.
+# Server-side Admin credentials (target adapter: server/store.ts)
+FIREBASE_PROJECT_ID=
+FIREBASE_CLIENT_EMAIL=
+FIREBASE_PRIVATE_KEY=
+
+# Browser Web Client config (safe public Firebase identifiers)
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+
+# --- 7. Runtime Host Configuration -------------------------------------------
+# Consumed in: server.ts
+APP_URL=http://localhost:3000
+PORT=3000
