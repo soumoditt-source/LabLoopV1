@@ -30,6 +30,7 @@ import {
 } from "../lib/api.ts";
 import type {
   Asset,
+  AttendanceEntry,
   Citation,
   ClarificationQuestion,
   DiagnosticTree,
@@ -44,6 +45,7 @@ import type {
 interface FaultChatIntakeProps {
   assets: Asset[];
   tickets: Ticket[];
+  activeStudent?: AttendanceEntry | null;
   selectedAssetId: string;
   onSelectAssetId: (assetId: string) => void;
   mode: ProviderMode;
@@ -64,6 +66,7 @@ interface SpeechRecognitionInstance {
 export function FaultChatIntake({
   assets,
   tickets,
+  activeStudent = null,
   selectedAssetId,
   onSelectAssetId,
   mode,
@@ -331,7 +334,9 @@ export function FaultChatIntake({
         citations: tree ? tree.nodes.map((n) => n.citation) : citations,
         hazardTriggered: false,
         hazardKeywords: [],
-        reportedBy: "Student Bench",
+        reportedBy: activeStudent
+          ? `${activeStudent.name} (${activeStudent.rollNo})`
+          : "Student Bench",
         generatedBy: tree?.generatedBy ?? "deterministic-engine",
       });
       setActiveTicketId(result.ticket.id);
@@ -367,6 +372,7 @@ export function FaultChatIntake({
           <p className="text-xs text-slate-500">
             Asset: <span className="font-mono font-medium text-slate-800">{selectedAssetId}</span>
             {selectedAsset ? ` · ${selectedAsset.labRoom}` : ""}
+            {activeStudent ? ` · Reporting as ${activeStudent.name}` : ""}
           </p>
         </div>
 

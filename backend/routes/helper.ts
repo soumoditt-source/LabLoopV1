@@ -36,6 +36,21 @@ const HELPER_CACHE_MAX = 60;
 
 const VisualGuideRequestSchema = z.object({
   studentId: z.string().trim().min(1),
+  studentProfile: z
+    .object({
+      id: z.string().trim().min(1).max(80),
+      name: z.string().trim().min(1).max(120),
+      rollNo: z.string().trim().min(1).max(40),
+      branch: z.string().trim().min(1).max(80),
+      labName: LabDepartmentEnum,
+      date: z.string().trim().min(4).max(20).optional(),
+      timeSlot: z.string().trim().max(60).optional(),
+      sessionId: z.string().trim().max(80).optional(),
+      timestamp: z.string().trim().max(40).optional(),
+      visualQuotaUsed: z.number().int().min(0).max(20).optional(),
+      visualQuotaLimit: z.number().int().min(1).max(20).optional(),
+    })
+    .optional(),
   instrumentName: z.string().trim().max(140).optional(),
   taskPrompt: z.string().trim().min(3).max(600),
   labFilter: LabDepartmentEnum.optional(),
@@ -731,6 +746,7 @@ helperRouter.post("/visual-guide", async (req, res) => {
 
   const {
     studentId,
+    studentProfile,
     instrumentName,
     taskPrompt,
     labFilter,
@@ -750,7 +766,7 @@ helperRouter.post("/visual-guide", async (req, res) => {
     return;
   }
 
-  const quota = store.consumeVisualQuota(studentId);
+  const quota = store.consumeVisualQuota(studentId, studentProfile);
   if (!quota.allowed || !quota.entry) {
     res.status(429).json({
       error: quota.error ?? "Visual guide quota reached.",

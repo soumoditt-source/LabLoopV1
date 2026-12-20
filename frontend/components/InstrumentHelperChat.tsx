@@ -34,6 +34,9 @@ import {
 
 interface InstrumentHelperChatProps {
   attendance: AttendanceEntry[];
+  activeStudentId: string;
+  onSelectActiveStudentId: (id: string) => void;
+  onAttendanceUpdated: (entry: AttendanceEntry) => void;
   mode: ProviderMode;
   onProviderUpdate: (label: string) => void;
   onSwitchToAttendance: () => void;
@@ -67,6 +70,9 @@ const INSTRUMENT_PRESETS = [
 
 export function InstrumentHelperChat({
   attendance,
+  activeStudentId,
+  onSelectActiveStudentId,
+  onAttendanceUpdated,
   mode,
   onProviderUpdate,
   onSwitchToAttendance,
@@ -89,9 +95,11 @@ export function InstrumentHelperChat({
   const [aspectRatio, setAspectRatio] = useState<"9:16" | "16:9">("9:16");
   const [panelCount, setPanelCount] = useState<6 | 9>(9);
   const [imageProvider, setImageProvider] = useState<ImageProvider>("auto");
-  const [selectedStudentId, setSelectedStudentId] = useState<string>("");
   const [generatingVisual, setGeneratingVisual] = useState(false);
   const [visualError, setVisualError] = useState<string | null>(null);
+
+  const selectedStudent =
+    attendance.find((s) => s.id === activeStudentId) ?? attendance[0] ?? null;
 
   const chatVoice = useVoiceInput((t) => setInput(t));
   const visualVoice = useVoiceInput((t) => setVisualTaskPrompt(t));
@@ -198,21 +206,18 @@ export function InstrumentHelperChat({
     const cleaned = prefillInstrument?.trim() || "";
     if (cleaned) {
       setVisualInstrumentName(cleaned);
-    } else if (!visualInstrumentName) {
+    } else if (!visualInstrumentName.trim()) {
       setVisualInstrumentName("Tektronix TBS1052B CRO");
     }
-    if (!visualTaskPrompt.trim()) {
-      setVisualTaskPrompt("End-to-end setup, safe operation, calibration & verification test");
-    }
-    if (!selectedStudentId && attendance.length > 0) {
-      setSelectedStudentId(attendance[0].id);
+    if (!activeStudentId && attendance.length > 0) {
+      onSelectActiveStudentId(attendance[0].id);
     }
     setShowVisualPicker(true);
   };
 
   const handleGenerateVisual = async () => {
     setVisualError(null);
-    if (!selectedStudentId) {
+    if (!selectedStudent) {
       setVisualError("Select your name from today's attendance list first.");
       return;
     }
@@ -224,12 +229,13 @@ export function InstrumentHelperChat({
     const goal =
       visualTaskPrompt.trim().length >= 3
         ? visualTaskPrompt.trim()
-        : `End-to-end setup, safe operation, and verification test for ${instrument}`;
+        : `End-to-end setup, safe operation, calibration & verification test for ${instrument}`;
 
     setGeneratingVisual(true);
     try {
       const res = await generateVisualGuide({
-        studentId: selectedStudentId,
+        studentId: selectedStudent.id,
+        studentProfile: selectedStudent,
         instrumentName: instrument,
         taskPrompt: goal,
         labFilter: labFilter === "ALL" ? undefined : labFilter,
@@ -238,6 +244,7 @@ export function InstrumentHelperChat({
         imageProvider,
         mode,
       });
+      onAttendanceUpdated(res.student);
       onProviderUpdate(res.guide.generatedBy);
       setMessages((prev) => [
         ...prev,
@@ -672,13 +679,14 @@ export function InstrumentHelperChat({
           ) : (
             <div className="grid gap-2 sm:grid-cols-2">
               <select
-                value={selectedStudentId}
-                onChange={(e) => setSelectedStudentId(e.target.value)}
-                className="rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900"
+                value={selectedStudent?.id ?? ""}
+                onChange={(e) => onSelectActiveStudentId(e.target.value)}
+                aria-label="Student for illustrated SOP poster"
+                className="rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900"
               >
                 {attendance.map((student) => (
                   <option key={student.id} value={student.id}>
-                    {student.name} ({student.visualQuotaUsed}/{student.visualQuotaLimit} used)
+                    {student.name} ({student.rollNo}) · {Math.max(0, student.visualQuotaLimit - student.visualQuotaUsed)}/{student.visualQuotaLimit} left
                   </option>
                 ))}
               </select>
@@ -711,27 +719,42 @@ export function InstrumentHelperChat({
                   onChange={(e) => setImageProvider(e.target.value as ImageProvider)}
                   className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900"
                 >
-                  <option value="auto">Auto (Free chain: Pollinations Turbo → Flux → HF/CF → SVG)</option>
-                  <option value="pollinations-turbo">Pollinations Turbo — Free, Fast, No API Key</option>
-                  <option value="pollinations-flux">Pollinations Flux — Free, Detailed, No API Key</option>
+                  <option value="auto">Auto (Free chain: Pollinations Turbo → HF/CF → Gemini → Instant SVG)</option>
+                  <option value="pollinations-turbo">Pollinations Turbo — Free (1 img / 45s per IP, faster w/ key)</option>
+                  <option value="pollinations-flux">Pollinations Flux — Free Detailed (1 img / 45s per IP)</option>
                   <option value="huggingface-schnell">Hugging Face FLUX.1-schnell — Free w/ HF_TOKEN</option>
                   <option value="cloudflare-flux">Cloudflare Workers AI FLUX — Free w/ CF Env Vars</option>
                   <option value="gemini-image">Gemini 3.1 Flash Lite Image — Paid Key Only</option>
                   <option value="svg-only">Instant SVG Sheet — Offline / Zero Latency</option>
                 </select>
+                <p className="mt-1 text-[10px] text-slate-500">
+                  Custom prompts are passed to every provider. If Pollinations hits its 45s free rate limit, LABLOOP switches immediately to the next configured model or your tailored SVG sheet.
+                </p>
               </div>
 
               <div className="sm:col-span-2 space-y-1.5">
                 <label className="block text-[11px] font-semibold text-slate-800">
                   Which instrument do you want to set up, operate &amp; test?
                 </label>
-                <input
-                  type="text"
-                  value={visualInstrumentName}
-                  onChange={(e) => setVisualInstrumentName(e.target.value)}
-                  placeholder="Type exact instrument name (e.g. Tektronix TBS1052B CRO, Spectrometer, Fluke DMM)"
-                  className="w-full rounded-md border border-teal-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-teal-700 focus:outline-none"
-                />
+                <div className="relative flex items-center">
+                  <input
+                    type="text"
+                    value={visualInstrumentName}
+                    onChange={(e) => setVisualInstrumentName(e.target.value)}
+                    placeholder="Type exact instrument name (e.g. Tektronix TBS1052B CRO, Spectrometer, Fluke DMM)"
+                    className="w-full rounded-md border border-teal-300 bg-white py-2 pl-2.5 pr-8 text-xs font-medium text-slate-900 focus:border-teal-700 focus:outline-none"
+                  />
+                  {visualInstrumentName && (
+                    <button
+                      type="button"
+                      onClick={() => setVisualInstrumentName("")}
+                      aria-label="Clear instrument name"
+                      className="absolute right-2 text-slate-400 hover:text-slate-700"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
                 <div className="flex flex-wrap gap-1.5">
                   {INSTRUMENT_PRESETS.map((preset) => (
                     <button
@@ -750,30 +773,47 @@ export function InstrumentHelperChat({
                 </div>
               </div>
 
-              <div className="sm:col-span-2 flex gap-1.5">
-                <input
-                  type="text"
-                  value={visualTaskPrompt}
-                  onChange={(e) => setVisualTaskPrompt(e.target.value)}
-                  placeholder="Specific procedure/test goal (auto-fills end-to-end setup & test if blank)"
-                  className="min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900"
-                />
-                <button
-                  type="button"
-                  onClick={visualVoice.toggle}
-                  aria-label="Speak visual prompt"
-                  className={`rounded-md border px-2.5 py-2 shrink-0 ${
-                    visualVoice.listening
-                      ? "border-red-600 bg-red-600 text-white"
-                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-                  }`}
-                >
-                  {visualVoice.listening ? (
-                    <MicOff className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <Mic className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                </button>
+              <div className="sm:col-span-2 space-y-1">
+                <label className="block text-[11px] font-semibold text-slate-800">
+                  Custom prompt / exact steps to draw
+                </label>
+                <div className="flex gap-1.5">
+                  <div className="relative flex min-w-0 flex-1 items-center">
+                    <input
+                      type="text"
+                      value={visualTaskPrompt}
+                      onChange={(e) => setVisualTaskPrompt(e.target.value)}
+                      placeholder="e.g. Show 1 kHz probe compensation, phase shift check, and safe shutdown"
+                      className="w-full rounded-md border border-slate-300 bg-white py-2 pl-2.5 pr-8 text-xs text-slate-900 focus:border-teal-700 focus:outline-none"
+                    />
+                    {visualTaskPrompt && (
+                      <button
+                        type="button"
+                        onClick={() => setVisualTaskPrompt("")}
+                        aria-label="Clear custom prompt"
+                        className="absolute right-2 text-slate-400 hover:text-slate-700"
+                      >
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={visualVoice.toggle}
+                    aria-label="Speak visual prompt"
+                    className={`rounded-md border px-2.5 py-2 shrink-0 ${
+                      visualVoice.listening
+                        ? "border-red-600 bg-red-600 text-white"
+                        : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                    }`}
+                  >
+                    {visualVoice.listening ? (
+                      <MicOff className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
           )}

@@ -224,6 +224,7 @@ export async function askInstrumentHelper(payload: {
 
 export async function generateVisualGuide(payload: {
   studentId: string;
+  studentProfile?: AttendanceEntry;
   instrumentName?: string;
   taskPrompt: string;
   labFilter?: LabDepartment;

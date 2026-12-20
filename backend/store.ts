@@ -145,21 +145,82 @@ class LabLoopStore extends EventEmitter {
   }
 
   /**
-   * Consumes 1 of the student's 5 daily 9-keyframe visual guide generations.
+   * Consumes 1 of the student's 5 daily illustrated SOP guide generations.
+   * When deployed on serverless hosts (e.g. Vercel), cold-started instances may
+   * not yet hold the student's attendance record in RAM; passing `fallbackProfile`
+   * from the client restores it seamlessly while strictly enforcing the 5/day cap.
    */
-  public consumeVisualQuota(studentId: string): {
+  public consumeVisualQuota(
+    studentId: string,
+    fallbackProfile?: {
+      id: string;
+      name: string;
+      rollNo: string;
+      branch: string;
+      labName: LabDepartment;
+      date?: string;
+      timeSlot?: string;
+      sessionId?: string;
+      timestamp?: string;
+      visualQuotaUsed?: number;
+      visualQuotaLimit?: number;
+    }
+  ): {
     allowed: boolean;
     entry?: AttendanceEntry;
     remaining: number;
     error?: string;
   } {
-    const entry = this.attendance.find((e) => e.id === studentId);
+    let entry = this.attendance.find((e) => e.id === studentId);
+
+    if (!entry && fallbackProfile) {
+      const normalizedRoll = fallbackProfile.rollNo.trim().toUpperCase();
+      const targetDate = fallbackProfile.date?.trim() || new Date().toISOString().slice(0, 10);
+      entry = this.attendance.find(
+        (e) => e.rollNo.toUpperCase() === normalizedRoll && e.date === targetDate
+      );
+
+      if (!entry) {
+        const now = new Date();
+        entry = {
+          id: fallbackProfile.id || studentId,
+          name: fallbackProfile.name.trim(),
+          rollNo: normalizedRoll,
+          branch: fallbackProfile.branch.trim(),
+          labName: fallbackProfile.labName,
+          date: targetDate,
+          timeSlot:
+            fallbackProfile.timeSlot?.trim() ||
+            (this.session.isOpen
+              ? this.session.timeSlot
+              : now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })),
+          sessionId: fallbackProfile.sessionId?.trim() || this.session.id,
+          timestamp: fallbackProfile.timestamp?.trim() || now.toISOString(),
+          visualQuotaUsed: Math.min(
+            Math.max(0, fallbackProfile.visualQuotaUsed ?? 0),
+            VISUAL_QUOTA_LIMIT
+          ),
+          visualQuotaLimit: VISUAL_QUOTA_LIMIT,
+        };
+        this.attendance.unshift(entry);
+        this.emit("change", { type: "attendance_restored", entry });
+      }
+    }
+
     if (!entry) {
       return {
         allowed: false,
         remaining: 0,
         error: "Student not found in today's attendance logbook. Submit attendance first.",
       };
+    }
+
+    // Keep highest known quota usage across serverless instances
+    if (fallbackProfile && typeof fallbackProfile.visualQuotaUsed === "number") {
+      entry.visualQuotaUsed = Math.max(
+        entry.visualQuotaUsed,
+        Math.min(Math.max(0, fallbackProfile.visualQuotaUsed), entry.visualQuotaLimit)
+      );
     }
 
     if (entry.visualQuotaUsed >= entry.visualQuotaLimit) {

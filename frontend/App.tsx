@@ -54,6 +54,89 @@ function readRouteFromPath(): ActiveRoute {
   return "welcome";
 }
 
+const ATTENDANCE_STORAGE_KEY = "labloop_attendance_v2";
+const ACTIVE_STUDENT_STORAGE_KEY = "labloop_active_student_id";
+
+/**
+ * Merges attendance entries from server/SSE and browser localStorage keyed by
+ * `ROLLNO__DATE`, always keeping the highest `visualQuotaUsed` and latest info.
+ * Prevents Vercel serverless cold starts (which return `attendance: []`) from
+ * wiping out students who already checked in.
+ */
+function mergeAttendanceLists(
+  current: AttendanceEntry[],
+  incoming: AttendanceEntry[]
+): AttendanceEntry[] {
+  const map = new Map<string, AttendanceEntry>();
+  const keyOf = (e: AttendanceEntry) =>
+    `${e.rollNo.trim().toUpperCase()}__${e.date.trim()}`;
+
+  for (const item of current) {
+    if (item?.rollNo && item?.date) {
+      map.set(keyOf(item), item);
+    }
+  }
+  for (const item of incoming) {
+    if (!item?.rollNo || !item?.date) continue;
+    const key = keyOf(item);
+    const prev = map.get(key);
+    if (!prev) {
+      map.set(key, item);
+    } else {
+      const mergedQuota = Math.max(prev.visualQuotaUsed ?? 0, item.visualQuotaUsed ?? 0);
+      const newer =
+        (item.timestamp || "").localeCompare(prev.timestamp || "") >= 0 ? item : prev;
+      map.set(key, {
+        ...newer,
+        id: prev.id || item.id,
+        visualQuotaUsed: Math.min(mergedQuota, newer.visualQuotaLimit || 5),
+      });
+    }
+  }
+  return Array.from(map.values()).sort((a, b) =>
+    (b.timestamp || "").localeCompare(a.timestamp || "")
+  );
+}
+
+function readStoredAttendance(): AttendanceEntry[] {
+  try {
+    const raw = window.localStorage.getItem(ATTENDANCE_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as AttendanceEntry[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredAttendance(entries: AttendanceEntry[]): void {
+  try {
+    window.localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(entries));
+  } catch {
+    // Ignore storage quota issues
+  }
+}
+
+function readStoredActiveStudentId(): string {
+  try {
+    return window.localStorage.getItem(ACTIVE_STUDENT_STORAGE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+function writeStoredActiveStudentId(id: string): void {
+  try {
+    if (id) {
+      window.localStorage.setItem(ACTIVE_STUDENT_STORAGE_KEY, id);
+    } else {
+      window.localStorage.removeItem(ACTIVE_STUDENT_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage issues
+  }
+}
+
 export default function App() {
   const [route, setRoute] = useState<ActiveRoute>(() => readRouteFromPath());
   const [threePanelMode, setThreePanelMode] = useState(false);
@@ -62,9 +145,37 @@ export default function App() {
   const [technicians, setTechnicians] = useState<Technician[]>([]);
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [session, setSession] = useState<LabSession>(FALLBACK_SESSION);
-  const [attendance, setAttendance] = useState<AttendanceEntry[]>([]);
+  const [attendance, setAttendance] = useState<AttendanceEntry[]>(() => readStoredAttendance());
+  const [activeStudentId, setActiveStudentIdState] = useState<string>(() =>
+    readStoredActiveStudentId()
+  );
   const [mlMetrics, setMlMetrics] = useState<MlMetrics | null>(null);
   const [selectedAssetId, setSelectedAssetId] = useState("LAB3-CRO-04");
+
+  const setActiveStudentId = (id: string) => {
+    setActiveStudentIdState(id);
+    writeStoredActiveStudentId(id);
+  };
+
+  const handleUpsertAttendance = (entry: AttendanceEntry, selectAsActive = false) => {
+    setAttendance((prev) => {
+      const next = mergeAttendanceLists(prev, [entry]);
+      writeStoredAttendance(next);
+      return next;
+    });
+    if (selectAsActive) {
+      setActiveStudentId(entry.id);
+    }
+  };
+
+  // Ensure activeStudentId always points to an existing student when list changes
+  useEffect(() => {
+    writeStoredAttendance(attendance);
+    if (attendance.length === 0) return;
+    if (!activeStudentId || !attendance.some((a) => a.id === activeStudentId)) {
+      setActiveStudentId(attendance[0].id);
+    }
+  }, [attendance, activeStudentId]);
 
   const [providerMode, setProviderMode] = useState<ProviderMode>("live");
   const [lastProviderLabel, setLastProviderLabel] = useState("ready");
@@ -141,7 +252,11 @@ export default function App() {
         setTechnicians(initial.technicians);
         setTickets(initial.tickets);
         if (initial.session) setSession(initial.session);
-        setAttendance(initial.attendance);
+        setAttendance((prev) => {
+          const merged = mergeAttendanceLists(prev, initial.attendance ?? []);
+          writeStoredAttendance(merged);
+          return merged;
+        });
         setMlMetrics(initial.mlMetrics ?? health.ml);
         setGeminiConfigured(health.providers.geminiConfigured);
         if (initial.assets.length > 0) {
@@ -168,7 +283,13 @@ export default function App() {
         if (Array.isArray(payload.technicians)) setTechnicians(payload.technicians);
         if (Array.isArray(payload.assets)) setAssets(payload.assets);
         if (payload.session) setSession(payload.session);
-        if (Array.isArray(payload.attendance)) setAttendance(payload.attendance);
+        if (Array.isArray(payload.attendance) && payload.attendance.length > 0) {
+          setAttendance((prev) => {
+            const merged = mergeAttendanceLists(prev, payload.attendance ?? []);
+            writeStoredAttendance(merged);
+            return merged;
+          });
+        }
         if (payload.mlMetrics) setMlMetrics(payload.mlMetrics);
       } catch {
         // Ignore ping frames
@@ -185,6 +306,9 @@ export default function App() {
     setResetting(true);
     try {
       await resetDemoData();
+      setAttendance([]);
+      writeStoredAttendance([]);
+      setActiveStudentId("");
     } catch {
       setLoadError("Unable to reset demo data");
     } finally {
@@ -367,6 +491,9 @@ export default function App() {
                 tickets={tickets}
                 session={session}
                 attendance={attendance}
+                activeStudentId={activeStudentId}
+                onSelectActiveStudentId={setActiveStudentId}
+                onUpsertAttendance={handleUpsertAttendance}
                 selectedAssetId={selectedAssetId}
                 onSelectAssetId={setSelectedAssetId}
                 mode={providerMode}

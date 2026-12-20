@@ -18,12 +18,16 @@ import {
 interface AttendancePanelProps {
   session: LabSession;
   attendance: AttendanceEntry[];
+  activeStudentId: string;
+  onSelectStudent: (id: string) => void;
   onCheckedIn: (entry: AttendanceEntry) => void;
 }
 
 export function AttendancePanel({
   session,
   attendance,
+  activeStudentId,
+  onSelectStudent,
   onCheckedIn,
 }: AttendancePanelProps) {
   const [name, setName] = useState("");
@@ -161,12 +165,70 @@ export function AttendancePanel({
           <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
             <span>
-              Recorded for <strong>{lastEntry.name}</strong> ({lastEntry.rollNo}) in{" "}
-              {lastEntry.labName}. Live Excel logbook updated.
+              Recorded and selected <strong>{lastEntry.name}</strong> ({lastEntry.rollNo}) in{" "}
+              {lastEntry.labName}. Ready across Helper Bot, Fault Help &amp; SOP Posters.
             </span>
           </div>
         )}
       </div>
+
+      {/* Choose who you are from today's checked-in students */}
+      {attendance.length > 0 && (
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900">
+                Today&apos;s Checked-In Students
+              </h3>
+              <p className="text-xs text-slate-500">
+                Already marked attendance? Tap your name once to use it across all lab bots and poster generation.
+              </p>
+            </div>
+          </div>
+
+          <div className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+            {attendance.map((student) => {
+              const isSelected = student.id === activeStudentId;
+              const left = Math.max(0, student.visualQuotaLimit - student.visualQuotaUsed);
+              return (
+                <div
+                  key={student.id}
+                  className={`flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs ${
+                    isSelected ? "bg-teal-50/70" : "bg-white hover:bg-slate-50"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="font-semibold text-slate-900">
+                      {student.name}{" "}
+                      <span className="font-mono font-normal text-slate-500">
+                        ({student.rollNo})
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-slate-600">
+                      {student.branch} · {student.labName} ·{" "}
+                      <span className="font-mono tabular-nums text-teal-800">
+                        {left}/{student.visualQuotaLimit} posters left
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onSelectStudent(student.id)}
+                    className={`rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      isSelected
+                        ? "bg-teal-700 text-white"
+                        : "border border-slate-300 bg-white text-slate-800 hover:border-teal-600 hover:text-teal-800"
+                    }`}
+                  >
+                    {isSelected ? "Selected" : "Use This Student"}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

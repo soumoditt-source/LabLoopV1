@@ -137,6 +137,7 @@ export function renderStoryboardSvg(params: {
   lab: string;
   instrument: string;
   instrumentClass: string;
+  taskPrompt?: string;
   studentName: string;
   quotaUsed: number;
   quotaLimit: number;
@@ -152,7 +153,7 @@ export function renderStoryboardSvg(params: {
   const rows = Math.ceil(params.panelCount / cols);
 
   const padX = isVertical ? 28 : 36;
-  const topHeaderH = isVertical ? 96 : 80;
+  const topHeaderH = isVertical ? 114 : 96;
   const footerH = 42;
   const gap = isVertical ? 14 : 16;
   const cellW = (W - padX * 2 - gap * (cols - 1)) / cols;
@@ -205,15 +206,29 @@ export function renderStoryboardSvg(params: {
     })
     .join("");
 
+  const goalLine = (params.taskPrompt ?? "").trim();
+  const shortGoal = goalLine
+    ? goalLine.length > (isVertical ? 68 : 96)
+      ? `${goalLine.slice(0, isVertical ? 67 : 95)}…`
+      : goalLine
+    : "";
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
     <rect width="${W}" height="${H}" fill="#f8fafc"/>
-    <text x="${padX}" y="40" fill="#0f172a" font-size="${isVertical ? 22 : 24}" font-weight="700" font-family="Plus Jakarta Sans, Arial, sans-serif">${escapeXml(
+    <text x="${padX}" y="38" fill="#0f766e" font-size="${isVertical ? 20 : 23}" font-weight="700" font-family="Plus Jakarta Sans, Arial, sans-serif">${escapeXml(
       params.title
     )}</text>
-    <text x="${padX}" y="66" fill="#475569" font-size="12.5" font-family="IBM Plex Mono, monospace">${escapeXml(
+    <text x="${padX}" y="62" fill="#475569" font-size="12" font-family="IBM Plex Mono, monospace">${escapeXml(
       `${params.lab} · ${params.aspectRatio} · ${params.panelCount}-Step Illustrated SOP`
     )}</text>
-    <text x="${W - padX}" y="${isVertical ? 84 : 42}" text-anchor="end" fill="#0f766e" font-size="11.5" font-weight="600" font-family="IBM Plex Mono, monospace">${escapeXml(
+    ${
+      shortGoal
+        ? `<text x="${padX}" y="84" fill="#0f172a" font-size="11.5" font-weight="600" font-family="Plus Jakarta Sans, Arial, sans-serif">${escapeXml(
+            `Goal: ${shortGoal}`
+          )}</text>`
+        : ""
+    }
+    <text x="${W - padX}" y="${isVertical ? 102 : 42}" text-anchor="end" fill="#0f766e" font-size="11.5" font-weight="600" font-family="IBM Plex Mono, monospace">${escapeXml(
       `Student: ${params.studentName} · ${params.quotaUsed}/${params.quotaLimit} today`
     )}</text>
     ${cards}
@@ -306,6 +321,7 @@ function dimensionsForAspect(aspectRatio: StoryboardAspect): { width: number; he
 function buildCompactImagePrompt(
   instrument: string,
   lab: string,
+  taskPrompt: string,
   aspectRatio: StoryboardAspect,
   panelCount: StoryboardPanels,
   frames: KeyframeStep[]
@@ -318,11 +334,13 @@ function buildCompactImagePrompt(
       : panelCount === 6
         ? "3x2 horizontal grid"
         : "3x3 grid";
+  const cleanGoal = taskPrompt.replace(/\s+/g, " ").trim().slice(0, 140);
   const titles = frames
     .slice(0, panelCount)
     .map((f) => `${f.frameNumber}.${f.title}`)
     .join(", ");
-  return `Animated flat-vector lab tutorial storyboard poster, ${grid} of ${panelCount} crisp numbered comic panels on pure off-white background with teal (#0F766E) accents, dark ink outlines, friendly gloved student hands showing complete setup, safe operation, and verification test of ${instrument} (${lab}): ${titles}. Crisp textbook diagram, ultra clear, no watermark, no neon.`;
+  // Place exact instrument + custom student goal FIRST so URL truncation never drops them.
+  return `${instrument} (${lab}) — ${cleanGoal}. Clean animated flat-vector lab tutorial storyboard poster, ${grid} of ${panelCount} numbered panels, off-white background, teal accents, dark ink outlines, gloved hands, textbook diagram: ${titles}. No watermark.`;
 }
 
 /**
@@ -368,19 +386,43 @@ export function buildAnimatedProcedurePrompt(opts: {
 async function tryPollinationsImage(
   compactPrompt: string,
   aspectRatio: StoryboardAspect,
-  model: "turbo" | "flux"
+  model: "turbo" | "flux",
+  timeoutMs: number
 ): Promise<{ dataUrl: string; note: string } | null> {
   const { width, height } = dimensionsForAspect(aspectRatio);
   const encoded = encodeURIComponent(compactPrompt.slice(0, 580));
   const seed = Math.floor(Math.random() * 100000);
-  const url = `https://image.pollinations.ai/prompt/${encoded}?model=${model}&width=${width}&height=${height}&nologo=true&seed=${seed}`;
+  const apiKey = process.env.POLLINATIONS_API_KEY?.trim();
+  const keyParam = apiKey ? `&key=${encodeURIComponent(apiKey)}` : "";
+  const url = `https://image.pollinations.ai/prompt/${encoded}?model=${model}&width=${width}&height=${height}&nologo=true&seed=${seed}${keyParam}`;
+  const headers: Record<string, string> = { "User-Agent": "labloop-v2" };
+  if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+
   const res = await fetch(url, {
     method: "GET",
-    headers: { "User-Agent": "labloop-v1" },
-    signal: AbortSignal.timeout(16000),
+    headers,
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) {
-    throw new Error(`Pollinations ${model} HTTP ${res.status}`);
+    let detail = `HTTP ${res.status}`;
+    try {
+      const errJson = (await res.json()) as {
+        error?: { code?: string; message?: string };
+      };
+      if (errJson.error?.code === "FREE_LIMIT" || res.status === 402) {
+        const retryMatch = errJson.error?.message?.match(/Retry after\s+\d+s/i);
+        const hint = retryMatch ? ` (${retryMatch[0].toLowerCase()})` : " (1 image/45s free limit)";
+        throw new Error(`RATE_LIMIT_402: Pollinations free limit reached${hint}`);
+      }
+      if (errJson.error?.message) {
+        detail = `${detail}: ${errJson.error.message.slice(0, 70)}`;
+      }
+    } catch (parseErr) {
+      if (parseErr instanceof Error && parseErr.message.startsWith("RATE_LIMIT_402:")) {
+        throw parseErr;
+      }
+    }
+    throw new Error(`Pollinations ${model} ${detail}`);
   }
   const contentType = res.headers.get("content-type") || "";
   if (!contentType.startsWith("image/")) {
@@ -392,13 +434,14 @@ async function tryPollinationsImage(
   }
   return {
     dataUrl: `data:${contentType.split(";")[0]};base64,${buf.toString("base64")}`,
-    note: `Drawn free via Pollinations (${model}, no API key) in ${aspectRatio} (${width}×${height}).`,
+    note: `Drawn free via Pollinations (${model}${apiKey ? ", key" : ", no key"}) in ${aspectRatio} (${width}×${height}).`,
   };
 }
 
 async function tryHuggingFaceImage(
   compactPrompt: string,
-  aspectRatio: StoryboardAspect
+  aspectRatio: StoryboardAspect,
+  timeoutMs: number
 ): Promise<{ dataUrl: string; note: string } | null> {
   const token = process.env.HF_TOKEN?.trim();
   if (!token) {
@@ -416,7 +459,7 @@ async function tryHuggingFaceImage(
       inputs: compactPrompt,
       parameters: { width, height, num_inference_steps: 4 },
     }),
-    signal: AbortSignal.timeout(16000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) {
     throw new Error(`Hugging Face HTTP ${res.status}`);
@@ -437,7 +480,8 @@ async function tryHuggingFaceImage(
 
 async function tryCloudflareWorkersImage(
   compactPrompt: string,
-  aspectRatio: StoryboardAspect
+  aspectRatio: StoryboardAspect,
+  timeoutMs: number
 ): Promise<{ dataUrl: string; note: string } | null> {
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
   const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
@@ -455,7 +499,7 @@ async function tryCloudflareWorkersImage(
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ prompt: compactPrompt, steps: 4 }),
-      signal: AbortSignal.timeout(16000),
+      signal: AbortSignal.timeout(timeoutMs),
     }
   );
   if (!res.ok) {
@@ -516,8 +560,12 @@ export async function generateVisualProcedureGuide(params: {
         })
       : null;
 
+  // Hard Vercel-safe wall-clock budget (22s < vercel.json maxDuration 30s)
+  const deadline = Date.now() + 22000;
+  const remainingMs = () => deadline - Date.now();
+
   // Step 1: Refine exact step captions strictly from grounded SOP chunks when Gemini text is available
-  if (ai && params.mode === "live") {
+  if (ai && params.mode === "live" && remainingMs() > 7000) {
     const sopContext = params.matchedChunks
       .map(
         (c) =>
@@ -526,47 +574,46 @@ export async function generateVisualProcedureGuide(params: {
       .join("\n");
 
     try {
-      const planPromise = ai.interactions.create({
-        model: "gemini-helium",
-        input: [
-          `Create exactly ${panelCount} numbered animated storyboard frames (1..${panelCount}) showing the COMPLETE end-to-end procedure for "${resolvedInstrument}" (${primary.lab}): setup, calibration/alignment, safe operation, live verification test, reading results, and safe shutdown.`,
-          `Student goal: "${params.taskPrompt}"`,
-          `Grounded SOP context ONLY (never invent unsafe steps or fake page numbers):`,
-          sopContext,
-          `Return JSON frames[] with frameNumber, title (max 4 words), action (max 14 words), safetyNote (max 8 words).`,
-        ].join("\n"),
-        generation_config: { thinking_level: "low" },
-        store: false,
-        response_format: {
-          type: "text",
-          mime_type: "application/json",
-          schema: {
-            type: "object",
-            properties: {
-              frames: {
-                type: "array",
-                minItems: panelCount,
-                maxItems: panelCount,
-                items: {
-                  type: "object",
-                  properties: {
-                    frameNumber: { type: "integer" },
-                    title: { type: "string" },
-                    action: { type: "string" },
-                    safetyNote: { type: "string" },
+      const planInteraction = await Promise.race([
+        ai.interactions.create({
+          model: "gemini-helium",
+          input: [
+            `Create exactly ${panelCount} numbered animated storyboard frames (1..${panelCount}) showing the COMPLETE end-to-end procedure for "${resolvedInstrument}" (${primary.lab}): setup, calibration/alignment, safe operation, live verification test, reading results, and safe shutdown.`,
+            `Student goal: "${params.taskPrompt}"`,
+            `Grounded SOP context ONLY (never invent unsafe steps or fake page numbers):`,
+            sopContext,
+            `Return JSON frames[] with frameNumber, title (max 4 words), action (max 14 words), safetyNote (max 8 words).`,
+          ].join("\n"),
+          generation_config: { thinking_level: "low" },
+          store: false,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: {
+              type: "object",
+              properties: {
+                frames: {
+                  type: "array",
+                  minItems: panelCount,
+                  maxItems: panelCount,
+                  items: {
+                    type: "object",
+                    properties: {
+                      frameNumber: { type: "integer" },
+                      title: { type: "string" },
+                      action: { type: "string" },
+                      safetyNote: { type: "string" },
+                    },
+                    required: ["frameNumber", "title", "action", "safetyNote"],
                   },
-                  required: ["frameNumber", "title", "action", "safetyNote"],
                 },
               },
+              required: ["frames"],
             },
-            required: ["frames"],
           },
-        },
-      });
-      const planInteraction = await Promise.race([
-        planPromise,
+        }),
         new Promise<never>((_, reject) =>
-          setTimeout(() => reject(new Error("Gemini step plan timeout")), 5500)
+          setTimeout(() => reject(new Error("Gemini step plan timeout")), 4500)
         ),
       ]);
       const parsedPlan = JSON.parse(planInteraction.output_text?.trim() ?? "{}") as {
@@ -594,6 +641,7 @@ export async function generateVisualProcedureGuide(params: {
     const compactPrompt = buildCompactImagePrompt(
       resolvedInstrument,
       primary.lab,
+      params.taskPrompt,
       aspectRatio,
       panelCount,
       frames
@@ -622,11 +670,18 @@ export async function generateVisualProcedureGuide(params: {
         : [imageProvider];
 
     const failures: string[] = [];
+    let pollinationsRateLimited = false;
 
     for (const candidate of chain) {
+      const budget = Math.min(11500, remainingMs());
+      if (budget < 2500) {
+        failures.push("deadline reached before completing provider chain");
+        break;
+      }
+
       try {
         if (candidate === "pollinations-turbo") {
-          const out = await tryPollinationsImage(compactPrompt, aspectRatio, "turbo");
+          const out = await tryPollinationsImage(compactPrompt, aspectRatio, "turbo", budget);
           if (out) {
             imageDataUrl = out.dataUrl;
             generatedBy = "pollinations-turbo";
@@ -634,7 +689,9 @@ export async function generateVisualProcedureGuide(params: {
             break;
           }
         } else if (candidate === "pollinations-flux") {
-          const out = await tryPollinationsImage(compactPrompt, aspectRatio, "flux");
+          // Both Pollinations models share the same free IP rate limit — skip duplicate 402 wait
+          if (pollinationsRateLimited) continue;
+          const out = await tryPollinationsImage(compactPrompt, aspectRatio, "flux", budget);
           if (out) {
             imageDataUrl = out.dataUrl;
             generatedBy = "pollinations-flux";
@@ -643,7 +700,7 @@ export async function generateVisualProcedureGuide(params: {
           }
         } else if (candidate === "huggingface-schnell") {
           if (imageProvider === "auto" && !process.env.HF_TOKEN?.trim()) continue;
-          const out = await tryHuggingFaceImage(compactPrompt, aspectRatio);
+          const out = await tryHuggingFaceImage(compactPrompt, aspectRatio, budget);
           if (out) {
             imageDataUrl = out.dataUrl;
             generatedBy = "huggingface-schnell";
@@ -658,7 +715,7 @@ export async function generateVisualProcedureGuide(params: {
           ) {
             continue;
           }
-          const out = await tryCloudflareWorkersImage(compactPrompt, aspectRatio);
+          const out = await tryCloudflareWorkersImage(compactPrompt, aspectRatio, budget);
           if (out) {
             imageDataUrl = out.dataUrl;
             generatedBy = "cloudflare-flux";
@@ -670,15 +727,20 @@ export async function generateVisualProcedureGuide(params: {
             if (imageProvider === "gemini-image") failures.push("GEMINI_API_KEY not configured");
             continue;
           }
-          const imgInteraction = await ai.interactions.create({
-            model: "gemini-3.1-flash-lite-image",
-            input: detailedPrompt,
-            response_format: {
-              type: "image",
-              aspect_ratio: aspectRatio,
-            },
-            store: false,
-          });
+          const imgInteraction = await Promise.race([
+            ai.interactions.create({
+              model: "gemini-3.1-flash-lite-image",
+              input: detailedPrompt,
+              response_format: {
+                type: "image",
+                aspect_ratio: aspectRatio,
+              },
+              store: false,
+            }),
+            new Promise<never>((_, reject) =>
+              setTimeout(() => reject(new Error("Gemini Image timeout")), budget)
+            ),
+          ]);
           const img = imgInteraction.output_image;
           if (img?.data) {
             const mimeType = img.mime_type || "image/png";
@@ -691,13 +753,18 @@ export async function generateVisualProcedureGuide(params: {
         }
       } catch (err) {
         const msg = err instanceof Error ? err.message : "unavailable";
-        failures.push(`${candidate}: ${msg.slice(0, 70)}`);
+        if (msg.startsWith("RATE_LIMIT_402:")) {
+          pollinationsRateLimited = true;
+          failures.push(msg.replace("RATE_LIMIT_402: ", ""));
+        } else {
+          failures.push(`${candidate}: ${msg.slice(0, 80)}`);
+        }
         console.warn(`[LABLOOP Visual Guide] ${candidate} failed:`, msg);
       }
     }
 
     if (!imageDataUrl && failures.length > 0) {
-      generationNote = `Online image models unavailable (${failures[0]}) — showing instant grounded ${aspectRatio} SVG storyboard sheet.`;
+      generationNote = `Online image models busy (${failures[0]}) — showing instant grounded ${aspectRatio} SVG sheet tailored to your prompt.`;
     }
   } else if (imageProvider === "svg-only") {
     generationNote = `Instant offline ${aspectRatio} SVG storyboard (${panelCount} panels, zero network delay).`;
@@ -713,6 +780,7 @@ export async function generateVisualProcedureGuide(params: {
     lab: primary.lab,
     instrument: primary.instrument,
     instrumentClass: primary.instrumentClass,
+    taskPrompt: params.taskPrompt,
     studentName: params.studentName,
     quotaUsed: params.quotaUsed,
     quotaLimit: params.quotaLimit,
